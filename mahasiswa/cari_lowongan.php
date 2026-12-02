@@ -308,10 +308,7 @@ function distanceUrl($value, $keyword, $type, $category): string {
     require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
     ?>
 
-
-    <!-- =================================
-         MAIN CONTENT
-    ================================== -->
+    
 
     <div class="main-content">
 
@@ -342,10 +339,7 @@ function distanceUrl($value, $keyword, $type, $category): string {
 
         </div>
 
-
-        <!-- =================================
-             SEARCH FILTER
-        ================================== -->
+        
 
         <div class="search-section">
 
@@ -439,7 +433,6 @@ function distanceUrl($value, $keyword, $type, $category): string {
 
                 </div>
 
-
                 <button type="submit" class="search-button">
                     Cari
                 </button>
@@ -448,10 +441,7 @@ function distanceUrl($value, $keyword, $type, $category): string {
 
         </div>
 
-
-        <!-- =================================
-             LOCATION SECTION
-        ================================== -->
+        
 
         <div class="location-section">
 
@@ -529,7 +519,6 @@ function distanceUrl($value, $keyword, $type, $category): string {
 
                 </div>
 
-
                 <button
                     type="button"
                     class="map-toggle"
@@ -540,10 +529,7 @@ function distanceUrl($value, $keyword, $type, $category): string {
 
             </div>
 
-
-            <!-- =================================
-                 MAP AND JOB LIST
-            ================================== -->
+            
 
             <div class="results-layout" id="results-layout">
 
@@ -594,7 +580,6 @@ function distanceUrl($value, $keyword, $type, $category): string {
                         </p>
 
                     </div>
-
 
                     <div class="job-list">
 

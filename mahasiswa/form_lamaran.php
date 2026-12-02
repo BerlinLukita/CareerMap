@@ -21,12 +21,10 @@ if (!$jobId) {
     exit;
 }
 
-// Token keamanan formulir
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
-// Ambil data lowongan dan perusahaan
 $sql = "
     SELECT
         j.id,
@@ -51,7 +49,6 @@ if (!$job) {
     exit("Lowongan tidak ditemukan.");
 }
 
-// Ambil CV mahasiswa yang sudah tersimpan
 $profileStmt = $pdo->prepare("
     SELECT cv_path
     FROM student_profiles
@@ -69,7 +66,6 @@ $success = false;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    // Validasi token
     if (
         !isset($_POST["csrf_token"]) ||
         !hash_equals($_SESSION["csrf_token"], $_POST["csrf_token"])
@@ -81,7 +77,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $newCvPath = $currentCv;
         $uploadedFilePath = null;
 
-        // Periksa apakah mahasiswa memilih CV baru
         if (
             isset($_FILES["cv"]) &&
             $_FILES["cv"]["error"] !== UPLOAD_ERR_NO_FILE
@@ -131,12 +126,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
 
-        // CV wajib tersedia, baik CV lama maupun CV baru
         if ($error === "" && empty($newCvPath)) {
             $error = "Silakan unggah Curriculum Vitae (CV) terlebih dahulu.";
         }
 
-        // Periksa status lowongan saat pengajuan
         if ($error === "" && $job["job_status"] !== "published") {
             $error = "Lowongan ini sudah tidak menerima lamaran.";
         }
@@ -145,7 +138,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             try {
                 $pdo->beginTransaction();
 
-                // Pastikan mahasiswa belum pernah melamar lowongan ini
                 $duplicateStmt = $pdo->prepare("
                     SELECT id
                     FROM applications
@@ -165,7 +157,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     );
                 }
 
-                // Simpan atau perbarui CV di profil mahasiswa
                 $updateProfile = $pdo->prepare("
                     UPDATE student_profiles
                     SET cv_path = :cv_path
@@ -177,7 +168,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     "student_id" => $studentId
                 ]);
 
-                // Masukkan data lamaran
                 $insertApplication = $pdo->prepare("
                     INSERT INTO applications
                         (job_id, student_id, cv_path, cover_letter, status)
@@ -194,7 +184,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $applicationId = (int) $pdo->lastInsertId();
 
-                // Catat riwayat status awal
                 $insertHistory = $pdo->prepare("
                     INSERT INTO application_status_history
                         (application_id, changed_by, status, note)
@@ -210,7 +199,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 $pdo->commit();
 
-                // Arahkan ke daftar lamaran setelah berhasil
                 header("Location: lamaran_saya.php?success=1");
                 exit;
 
@@ -247,7 +235,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// Nama file CV untuk ditampilkan
 $cvFileName = $currentCv
     ? basename($currentCv)
     : "Belum ada CV. Silakan unggah file PDF.";
@@ -326,7 +313,6 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
                         value="<?php echo e($_SESSION["csrf_token"]); ?>"
                     />
 
-                    <!-- POSISI -->
                     <div class="form-group">
 
                         <label for="position">
@@ -342,7 +328,6 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
 
                     </div>
 
-                    <!-- CV -->
                     <div class="form-group">
 
                         <label for="cv">
@@ -378,7 +363,6 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
 
                     </div>
 
-                    <!-- SURAT PENGANTAR -->
                     <div class="form-group">
 
                         <label for="cover_letter">
@@ -397,7 +381,6 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
                         Pastikan CV dan informasi yang dikirim sudah benar.
                     </p>
 
-                    <!-- TOMBOL -->
                     <div class="form-actions">
 
                         <a

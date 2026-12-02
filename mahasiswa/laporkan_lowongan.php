@@ -134,21 +134,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $reason = trim($_POST["reason"] ?? "");
     $description = trim($_POST["description"] ?? "");
-
-    // Validasi token
     if (
         !is_string($postedToken) ||
         !hash_equals($csrfToken, $postedToken)
     ) {
         $error = "Sesi formulir tidak valid. Silakan muat ulang halaman.";
     }
-
-    // Validasi alasan
     elseif (!in_array($reason, $reasons, true)) {
         $error = "Silakan pilih alasan laporan.";
     }
-
-    // Validasi keterangan
     elseif ($description === "") {
         $error = "Keterangan laporan wajib diisi.";
     }

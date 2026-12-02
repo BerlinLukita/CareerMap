@@ -54,7 +54,6 @@ $interviewStmt = $pdo->prepare("
 $interviewStmt->execute([$userId]);
 $interviewCount = (int) $interviewStmt->fetchColumn();
 
-// Belum ada tabel pencatatan kunjungan lowongan pada database.
 $viewsCount = 0;
 
 $jobsStmt = $pdo->prepare("
@@ -114,7 +113,6 @@ $cvFileName = !empty($student["cv_path"])
     />
 
 </head>
-
 <body>
 
 <div class="layout">
@@ -133,7 +131,6 @@ $cvFileName = !empty($student["cv_path"])
             <div>
 
                 <h1>Halo, <?php echo $name; ?>! 👋</h1>
-
                 <p>
                     Temukan peluang karier yang sesuai dengan minat
                     dan kemampuanmu.
@@ -169,7 +166,6 @@ $cvFileName = !empty($student["cv_path"])
             <h3>CARI LOWONGAN</h3>
 
             <form action="cari_lowongan.php" method="GET" class="search-form">
-
                 <input
                     type="text"
                     name="keyword"
@@ -201,7 +197,6 @@ $cvFileName = !empty($student["cv_path"])
                 </select>
 
                 <button type="submit">Cari Lowongan</button>
-
             </form>
 
         </div>
@@ -254,7 +249,6 @@ $cvFileName = !empty($student["cv_path"])
         <div class="content-grid">
 
             <div class="recommendations">
-
                 <div class="section-header">
 
                     <h2>Rekomendasi untukmu</h2>
@@ -264,7 +258,6 @@ $cvFileName = !empty($student["cv_path"])
                     </a>
 
                 </div>
-
 
                 <?php if (!empty($recommendedJobs)): ?>
 
@@ -325,7 +318,6 @@ $cvFileName = !empty($student["cv_path"])
             <div class="profile-panel">
 
                 <div class="profile-card">
-
                     <h3>Lengkapi Profil</h3>
 
                     <p class="percentage">
@@ -358,7 +350,6 @@ $cvFileName = !empty($student["cv_path"])
                     <a href="profile.php" class="edit-button">
                         Edit Profil
                     </a>
-
                 </div>
 
             </div>

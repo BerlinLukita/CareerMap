@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -33,10 +32,6 @@ function e($value): string
         "UTF-8"
     );
 }
-
-// ==========================================
-// 2. DATA KATEGORI DAN FAQ
-// ==========================================
 
 $helpCategories = [
 
@@ -162,10 +157,6 @@ $helpCategories = [
 
 ];
 
-// ==========================================
-// 3. AMBIL PARAMETER URL
-// ==========================================
-
 $categoryKey = trim($_GET["kategori"] ?? "");
 $keyword = trim($_GET["q"] ?? "");
 
@@ -174,10 +165,6 @@ $isCategoryPage = isset($helpCategories[$categoryKey]);
 $selectedCategory = $isCategoryPage
     ? $helpCategories[$categoryKey]
     : null;
-
-// ==========================================
-// 4. PROSES PENCARIAN FAQ
-// ==========================================
 
 $searchResults = [];
 
@@ -215,10 +202,6 @@ if ($keyword !== "") {
         }
     }
 }
-
-// ==========================================
-// 5. INFORMASI SIDEBAR
-// ==========================================
 
 $currentPage = "bantuan";
 
@@ -300,7 +283,6 @@ $currentPage = "bantuan";
 
             <div class="help-inner">
 
-
                 <?php if ($isCategoryPage): ?>
 
                     <!-- HALAMAN DETAIL KATEGORI -->
@@ -313,7 +295,6 @@ $currentPage = "bantuan";
 
                     </div>
 
-
                     <div class="category-heading">
 
                         <h2>
@@ -325,7 +306,6 @@ $currentPage = "bantuan";
                         </p>
 
                     </div>
-
 
                     <div class="faq-list">
 
@@ -357,7 +337,6 @@ $currentPage = "bantuan";
                         <?php endforeach; ?>
 
                     </div>
-
 
                     <div class="category-footer">
 
@@ -391,7 +370,6 @@ $currentPage = "bantuan";
 
                     </div>
 
-
                 <?php elseif ($keyword !== ""): ?>
 
                     <!-- HASIL PENCARIAN -->
@@ -422,7 +400,6 @@ $currentPage = "bantuan";
                         </button>
 
                     </form>
-
 
                     <?php if (!empty($searchResults)): ?>
 
@@ -493,7 +470,6 @@ $currentPage = "bantuan";
 
                     <?php endif; ?>
 
-
                     <div class="category-footer">
 
                         <div>
@@ -512,7 +488,6 @@ $currentPage = "bantuan";
 
                     </div>
 
-
                 <?php else: ?>
 
                     <!-- HALAMAN UTAMA BANTUAN -->
@@ -529,8 +504,7 @@ $currentPage = "bantuan";
 
                         </div>
 
-
-                        <!-- FORM PENCARIAN -->
+                        
 
                         <form action="index.php" method="get" class="help-search">
 
@@ -547,13 +521,11 @@ $currentPage = "bantuan";
 
                         </form>
 
-
-                        <!-- TOPIK BANTUAN -->
+                        
 
                         <div class="topic-heading">
                             Topik Bantuan
                         </div>
-
 
                         <div class="topic-grid">
 
@@ -584,8 +556,7 @@ $currentPage = "bantuan";
 
                         </div>
 
-
-                        <!-- CONTACT FOOTER -->
+                        
 
                         <div class="help-footer">
 

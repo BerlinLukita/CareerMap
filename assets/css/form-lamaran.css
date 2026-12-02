@@ -14,10 +14,17 @@
 }.menu-item {
     display: flex;
     align-items: center;
-    padding: 12px 13px;
-    color: #dce6f3;
-    border-radius: 8px;
-    font-size: 12px;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #e0e9f6;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
     font-weight: 400;
     transition: .2s;
 }.menu-item:hover {
@@ -30,7 +37,9 @@
 }.main-content {
     flex: 1;
     min-width: 0;
-    background: #f4f6fb;
+    min-height: 100vh;
+    width: calc(100% - 225px);
+    margin-left: 225px;
     padding: 46px 35px;
 }.page-header {
     margin-bottom: 28px;
@@ -45,13 +54,13 @@
 }.form-container {
     width: 100%;
     max-width: 842px;
-    background: #ffffff;
+    padding: 26px 30px;
     border: 1px solid #dce5f2;
     border-radius: 11px;
     padding: 26px 30px;
 }.form-card {
     width: 100%;
-    background: #ffffff;
+    padding: 30px 30px 11px;
     border: 1px solid #dce5f2;
     border-radius: 11px;
     padding: 30px 30px 11px;
@@ -65,21 +74,20 @@
 }.form-card-header p {
     font-size: 10px;
     color: #7b8ba7;
+    font-size: 13px;
     line-height: 1.5;
 }.form-group {
     margin-bottom: 24px;
 }.form-group label {
     display: block;
-    color: #203b60;
-    font-size: 10px;
-    font-weight: 500;
     margin-bottom: 10px;
 }.form-group input[type="text"] {
     width: 100%;
     height: 39px;
+    padding: 0 15px;
     border: 1px solid #dce5f2;
     border-radius: 7px;
-    padding: 0 15px;
+    outline: none;
     background: #f2f4f9;
     color: #344a6b;
     font-family: inherit;
@@ -99,6 +107,7 @@
 }.cv-file-name {
     font-size: 10px;
     color: #344a6b;
+    font-size: 13px;
     overflow-wrap: anywhere;
 }.change-file-button {
     min-width: 118px;
@@ -106,33 +115,32 @@
     display: flex !important;
     align-items: center;
     justify-content: center;
+    min-width: 118px;
+    height: 33px;
+    margin: 0 !important;
     border: 1px solid #1354a5;
     border-radius: 7px;
     color: #1354a5 !important;
-    font-size: 10px !important;
+    font-size: 13px !important;
     font-weight: 500 !important;
-    margin: 0 !important;
     cursor: pointer;
     transition: .2s;
 }.change-file-button:hover {
     background: #e9f2ff;
 }.file-note {
     display: block;
-    font-size: 9px;
-    color: #8492a9;
     margin-top: 7px;
 }.form-group textarea {
     width: 100%;
-    min-height: 87px;
+    min-height: 110px;
+    padding: 15px;
     border: 1px solid #dce5f2;
     border-radius: 7px;
-    padding: 15px;
-    font-family: inherit;
-    font-size: 10px;
-    color: #344a6b;
-    background: #ffffff;
     outline: none;
-    resize: vertical;
+    background: #fff;
+    color: #344a6b;
+    font-family: inherit;
+    font-size: 13px;
     line-height: 1.6;
 }.form-group textarea:focus,
 .form-group input:focus {
@@ -144,24 +152,27 @@
     color: #8290a9;
     margin-top: -7px;
     margin-bottom: 7px;
+    color: #8290a9;
+    font-size: 12px;
     line-height: 1.5;
 }.form-actions {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: flex-end;
     gap: 11px;
 }.cancel-button,
 .submit-button {
-    min-width: 80px;
-    height: 33px;
     display: inline-flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    height: 38px;
     padding: 0 16px;
+    border: 1px solid #1354a5;
     border-radius: 7px;
     font-family: inherit;
-    font-size: 10px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     transition: .2s;
 }.cancel-button {
@@ -181,9 +192,9 @@
     color: #b83e3e;
     border: 1px solid #f1d0d0;
     border-radius: 7px;
-    padding: 12px 14px;
-    margin-bottom: 20px;
-    font-size: 11px;
+    background: #fff0f0;
+    color: #b83e3e;
+    font-size: 13px;
     line-height: 1.5;
 }@media (max-width: 900px) {.main-content {
         padding: 30px 22px;

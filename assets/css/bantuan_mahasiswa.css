@@ -354,8 +354,6 @@ textarea {
     transform: rotate(90deg);
 }
 
-/* FAQ ANSWER */
-
 .faq-answer {
     padding: 0 15px 16px;
     color: #667D9D;
@@ -372,10 +370,6 @@ textarea {
     color: var(--blue);
     font-weight: 700;
 }
-
-/* =========================================
-   14. CATEGORY FOOTER
-========================================= */
 
 .category-footer {
     margin-top: auto;
@@ -396,10 +390,6 @@ textarea {
     color: var(--muted);
     font-size: 9px;
 }
-
-/* =========================================
-   15. SEARCH RESULTS
-========================================= */
 
 .search-result-heading {
     margin-bottom: 18px;
@@ -441,10 +431,6 @@ textarea {
     margin-bottom: 18px;
 }
 
-/* =========================================
-   16. CONTACT FORM PAGE
-========================================= */
-
 .contact-container {
     width: 100%;
     background: white;
@@ -482,8 +468,6 @@ textarea {
     font-size: 11px;
     line-height: 1.5;
 }
-
-/* FORM GRID */
 
 .contact-form-grid {
     display: grid;
@@ -548,8 +532,6 @@ textarea {
     color: var(--muted);
 }
 
-/* PRIVACY */
-
 .contact-privacy {
     background: #F5F8FD;
     border: 1px solid var(--border);
@@ -560,8 +542,6 @@ textarea {
     font-size: 10px;
     line-height: 1.6;
 }
-
-/* ACTIONS */
 
 .contact-actions {
     display: flex;
@@ -601,10 +581,6 @@ textarea {
     background: #104781;
 }
 
-/* =========================================
-   17. FORM ALERT
-========================================= */
-
 .form-alert {
     padding: 14px 16px;
     border-radius: 8px;
@@ -634,11 +610,6 @@ textarea {
     font-size: 14px;
 }
 
-
-
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
 @media (max-width: 900px) and (min-width: 769px) {
     .main-content {
         padding: 25px 22px;
@@ -661,9 +632,6 @@ textarea {
     }
 }
 
-/* =========================================
-   RESPONSIVE - MOBILE / TABLET PORTRAIT
-========================================= */
 @media (max-width: 768px) {
     .main-content {
         width: 100%;
@@ -717,9 +685,6 @@ textarea {
     }
 }
 
-/* =========================================
-   RESPONSIVE - SMALL PHONE
-========================================= */
 @media (max-width: 560px) {
     .main-content {
         padding: 21px 14px;

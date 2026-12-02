@@ -62,9 +62,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Masukkan tautan LinkedIn/portofolio yang valid.";
 
     }
-
-
-    // UPLOAD FOTO PROFIL
     if (
         $error === "" &&
         isset($_FILES["photo"]) &&
@@ -121,9 +118,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     }
-
-
-    // SIMPAN PERUBAHAN PROFIL
     if ($error === "") {
 
         try {
@@ -155,9 +149,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ]);
 
             $pdo->commit();
-
-
-            // HAPUS FOTO LAMA JIKA ADA FOTO BARU
             if (
                 $newPhotoPath !== "" &&
                 !empty($profile["photo_path"]) &&
@@ -199,9 +190,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         unlink($destination);
 
     }
-
-
-    // PERTAHANKAN INPUT JIKA TERJADI ERROR
     $profile["name"] = $name;
     $profile["nim"] = $nim;
     $profile["study_program"] = $study;

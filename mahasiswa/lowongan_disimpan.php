@@ -4,10 +4,6 @@ session_start();
 
 require_once "../config/database.php";
 
-// ==========================================
-// 1. CEK LOGIN MAHASISWA
-// ==========================================
-
 if (
     !isset($_SESSION["user_id"]) ||
     ($_SESSION["role"] ?? "") !== "student"
@@ -18,10 +14,6 @@ if (
 
 $userId = (int) $_SESSION["user_id"];
 
-// ==========================================
-// 2. FUNGSI PENGAMAN OUTPUT
-// ==========================================
-
 function e($value)
 {
     return htmlspecialchars(
@@ -30,10 +22,6 @@ function e($value)
         "UTF-8"
     );
 }
-
-// ==========================================
-// 3. TOKEN KEAMANAN
-// ==========================================
 
 if (empty($_SESSION["csrf_saved_jobs"])) {
     $_SESSION["csrf_saved_jobs"] = bin2hex(random_bytes(32));
@@ -267,8 +255,6 @@ try {
                                 </p>
 
                             </div>
-
-                            <!-- TOMBOL HAPUS -->
 
                             <button
                                 type="button"
