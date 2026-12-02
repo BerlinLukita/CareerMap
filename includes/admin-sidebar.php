@@ -8,7 +8,7 @@ $halaman_aktif = basename($_SERVER['PHP_SELF']);
     <!-- LOGO DAN IDENTITAS -->
 
     <div class="sidebar-logo">
-        <img src="../assets/images/logo-uajy.jpg" alt="Logo UAJY">
+        <img src="../assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
         <div>
             <h2>CareerMap</h2>

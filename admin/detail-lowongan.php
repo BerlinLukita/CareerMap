@@ -167,16 +167,17 @@ function statusLabel($status) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Detail Lowongan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -188,9 +189,9 @@ function statusLabel($status) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
-        <header class="page-header">
+        <div class="page-header">
 
             <a href="lowongan.php" class="table-link">
                 ← Kembali ke Manajemen Lowongan
@@ -202,7 +203,7 @@ function statusLabel($status) {
                 Periksa informasi lowongan dan lakukan moderasi jika diperlukan.
             </p>
 
-        </header>
+        </div>
 
 
         <?php if ($pesan !== ""): ?>
@@ -224,7 +225,7 @@ function statusLabel($status) {
         <!-- INFORMASI LOWONGAN -->
         
 <!-- INFORMASI LOWONGAN -->
-<section class="content-card">
+<div class="content-card">
 
     <div class="card-heading">
         <div>
@@ -296,11 +297,11 @@ function statusLabel($status) {
 
     </div>
 
-</section>
+</div>
 
 
         <!-- TINDAKAN ADMIN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <div>
@@ -330,7 +331,7 @@ function statusLabel($status) {
                         <textarea
                             name="moderation_note"
                             placeholder="Tambahkan catatan..."
-                            required
+                            required="required"
                         ></textarea>
 
                         <button
@@ -384,13 +385,13 @@ function statusLabel($status) {
                 </div>
             <?php endif; ?>
 
-        </section>
+        </div>
 
 
         <!-- INFORMASI MODERASI -->
         
 <!-- INFORMASI MODERASI -->
-<section class="content-card">
+<div class="content-card">
 
     <div class="card-heading">
         <h2>Informasi Moderasi</h2>
@@ -432,10 +433,10 @@ function statusLabel($status) {
 
     </div>
 
-</section>
+</div>
 
 
-    </main>
+    </div>
 
 </div>
 

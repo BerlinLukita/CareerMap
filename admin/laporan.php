@@ -167,16 +167,17 @@ function e($value) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Manajemen Laporan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -188,7 +189,7 @@ function e($value) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
         <div class="page-header">
 
@@ -204,7 +205,7 @@ function e($value) {
 
 
         <!-- RINGKASAN STATUS -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Ringkasan Laporan</h2>
@@ -239,11 +240,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- DAFTAR LAPORAN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
 
@@ -274,22 +275,22 @@ function e($value) {
                     <option value="">Semua Status</option>
 
                     <option value="new"
-                        <?= $status === 'new' ? 'selected' : '' ?>>
+                        <?= $status === 'new' ? 'selected="selected"' : '' ?>>
                         Baru
                     </option>
 
                     <option value="in_review"
-                        <?= $status === 'in_review' ? 'selected' : '' ?>>
+                        <?= $status === 'in_review' ? 'selected="selected"' : '' ?>>
                         Dalam Peninjauan
                     </option>
 
                     <option value="completed"
-                        <?= $status === 'completed' ? 'selected' : '' ?>>
+                        <?= $status === 'completed' ? 'selected="selected"' : '' ?>>
                         Selesai
                     </option>
 
                     <option value="dismissed"
-                        <?= $status === 'dismissed' ? 'selected' : '' ?>>
+                        <?= $status === 'dismissed' ? 'selected="selected"' : '' ?>>
                         Ditolak
                     </option>
 
@@ -368,7 +369,7 @@ function e($value) {
                                         <?= e($report['reporter_name'] ?: 'Pengguna') ?>
                                     </strong>
 
-                                    <br>
+                                    <br />
 
                                     <small>
                                         <?= e($report['reporter_email'] ?: '-') ?>
@@ -380,7 +381,7 @@ function e($value) {
                                         <?= e($object_name) ?>
                                     </strong>
 
-                                    <br>
+                                    <br />
 
                                     <small>
                                         <?= e($object_type) ?>
@@ -473,9 +474,9 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 

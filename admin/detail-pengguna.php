@@ -165,16 +165,17 @@ function e($value) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Detail Pengguna - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -186,7 +187,7 @@ function e($value) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
         <div class="page-header">
 
@@ -213,7 +214,7 @@ function e($value) {
 
 
         <!-- RINGKASAN PENGGUNA -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
 
@@ -238,11 +239,11 @@ function e($value) {
                 </strong>
             </p>
 
-        </section>
+        </div>
 
 
         <!-- INFORMASI AKUN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Informasi Akun</h2>
@@ -299,11 +300,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- AKTIVITAS PENGGUNA -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Aktivitas Pengguna</h2>
@@ -332,11 +333,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- TINDAKAN ADMIN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Tindakan Admin</h2>
@@ -367,7 +368,7 @@ function e($value) {
                         type="hidden"
                         name="new_status"
                         value="inactive"
-                    >
+                     />
 
                     <button type="submit" class="btn-reject">
                         Nonaktifkan Akun
@@ -394,7 +395,7 @@ function e($value) {
                         type="hidden"
                         name="new_status"
                         value="active"
-                    >
+                     />
 
                     <button type="submit" class="btn-approve">
                         Aktifkan Akun
@@ -404,7 +405,7 @@ function e($value) {
 
             <?php endif; ?>
 
-        </section>
+        </div>
 
 
         <!-- KEMBALI -->
@@ -414,7 +415,7 @@ function e($value) {
             </a>
         </div>
 
-    </main>
+    </div>
 
 </div>
 

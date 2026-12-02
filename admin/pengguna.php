@@ -141,15 +141,16 @@ function statusLabel($status) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Manajemen Pengguna - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -161,7 +162,7 @@ function statusLabel($status) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
         <div class="page-header">
 
@@ -177,7 +178,7 @@ function statusLabel($status) {
 
 
         <!-- DAFTAR PENGGUNA -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
 
@@ -293,7 +294,7 @@ function statusLabel($status) {
                                     </strong>
 
                                     <?php if ($user['role'] === 'student' && $user['nim']): ?>
-                                        <br>
+                                        <br />
                                         <small>
                                             NIM: <?= htmlspecialchars($user['nim']) ?>
                                         </small>
@@ -311,7 +312,7 @@ function statusLabel($status) {
                                         $user['role'] === 'company'
                                         && $user['verification_status']
                                     ): ?>
-                                        <br>
+                                        <br />
                                         <small>
                                             Verifikasi:
                                             <?= htmlspecialchars($user['verification_status']) ?>
@@ -392,9 +393,9 @@ function statusLabel($status) {
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 

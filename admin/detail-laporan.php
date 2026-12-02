@@ -185,16 +185,17 @@ function e($value) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Detail Laporan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" type="text/css" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -206,7 +207,7 @@ function e($value) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
         <div class="page-header">
 
@@ -224,13 +225,13 @@ function e($value) {
         <!-- PESAN -->
         <?php if (!empty($_SESSION['message'])): ?>
 
-            <section class="content-card">
+            <div class="content-card">
 
                 <p>
                     <?= e($_SESSION['message']) ?>
                 </p>
 
-            </section>
+            </div>
 
             <?php unset($_SESSION['message']); ?>
 
@@ -238,7 +239,7 @@ function e($value) {
 
 
         <!-- INFORMASI LAPORAN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
 
@@ -281,11 +282,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- INFORMASI PELAPOR -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Informasi Pelapor</h2>
@@ -310,11 +311,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- OBJEK YANG DILAPORKAN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Objek yang Dilaporkan</h2>
@@ -353,11 +354,11 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- TINDAKAN ADMIN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Tindakan Admin</h2>
@@ -380,7 +381,7 @@ function e($value) {
                     <select
                         name="status"
                         id="status"
-                        required
+                        required="required"
                         style="width:100%; padding:10px; margin-top:8px;"
                     >
 
@@ -430,11 +431,11 @@ function e($value) {
 
             </form>
 
-        </section>
+        </div>
 
 
         <!-- INFORMASI PENINJAUAN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Informasi Peninjauan</h2>
@@ -458,7 +459,7 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- KEMBALI -->
@@ -470,7 +471,7 @@ function e($value) {
 
         </div>
 
-    </main>
+    </div>
 
 </div>
 

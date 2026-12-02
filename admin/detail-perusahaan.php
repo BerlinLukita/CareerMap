@@ -106,15 +106,16 @@ function e($value) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Detail Perusahaan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" type="text/css" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -124,9 +125,9 @@ function e($value) {
     <?php include "../includes/admin-sidebar.php"; ?>
 
 
-    <main class="main-content">
+    <div class="main-content">
 
-        <header class="page-header">
+        <div class="page-header">
 
             <div>
                 <a href="verifikasi-perusahaan.php" class="table-link">
@@ -141,7 +142,7 @@ function e($value) {
                 </p>
             </div>
 
-        </header>
+        </div>
 
 
         <?php if ($error !== ""): ?>
@@ -151,7 +152,7 @@ function e($value) {
         <?php endif; ?>
 
 
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Informasi Perusahaan</h2>
@@ -206,10 +207,10 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
 
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Dokumen Verifikasi</h2>
@@ -276,10 +277,10 @@ function e($value) {
 
             <?php endif; ?>
 
-        </section>
+        </div>
 
 
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Status Verifikasi</h2>
@@ -302,7 +303,7 @@ function e($value) {
                             type="hidden"
                             name="aksi"
                             value="setujui"
-                        >
+                         />
 
                         <button
                             type="submit"
@@ -321,7 +322,7 @@ function e($value) {
                             type="hidden"
                             name="aksi"
                             value="tolak"
-                        >
+                         />
 
                         <label for="alasan">Alasan Penolakan</label>
 
@@ -330,7 +331,7 @@ function e($value) {
                             id="alasan"
                             rows="3"
                             placeholder="Tuliskan alasan penolakan..."
-                            required
+                            required="required"
                         ></textarea>
 
                         <button type="submit" class="btn-reject">
@@ -357,9 +358,9 @@ function e($value) {
 
             <?php endif; ?>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 

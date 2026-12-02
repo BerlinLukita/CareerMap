@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -6,7 +7,7 @@ if (!isset($_SESSION["user_id"]) || ($_SESSION["role"] ?? "") !== "student") {
     exit;
 }
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 $name = $_SESSION["name"] ?? "Mahasiswa";
 $initialUser = strtoupper(mb_substr($name, 0, 1));
@@ -18,46 +19,64 @@ function e($value) {
 $jobId = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 $job = null;
 $savedNotice = "";
+
 if (empty($_SESSION["csrf_saved_jobs"])) {
     $_SESSION["csrf_saved_jobs"] = bin2hex(random_bytes(32));
 }
+
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["saved_action"])) {
+
     $token = $_POST["csrf_token"] ?? "";
     $postedJobId = filter_input(INPUT_POST, "job_id", FILTER_VALIDATE_INT);
     $action = $_POST["saved_action"];
 
     if (!is_string($token) || !hash_equals($_SESSION["csrf_saved_jobs"], $token)) {
         $_SESSION["saved_job_notice"] = "Sesi tidak valid. Silakan coba kembali.";
+
     } elseif (!$postedJobId || $postedJobId <= 0) {
         $_SESSION["saved_job_notice"] = "Lowongan tidak valid.";
+
     } else {
+
         try {
+
             if ($action === "save") {
+
                 $saveStmt = $pdo->prepare("
                     INSERT IGNORE INTO saved_jobs (student_id, job_id)
                     SELECT :student_id, j.id FROM job_vacancies j
                     WHERE j.id = :job_id
                 ");
+
                 $saveStmt->execute([
                     ":student_id" => (int)$_SESSION["user_id"],
                     ":job_id" => $postedJobId
                 ]);
+
                 $_SESSION["saved_job_notice"] = $saveStmt->rowCount() > 0
                     ? "Lowongan berhasil disimpan."
                     : "Lowongan sudah ada di daftar simpanan.";
+
             } elseif ($action === "remove") {
+
                 $removeStmt = $pdo->prepare("
                     DELETE FROM saved_jobs WHERE student_id = :student_id AND job_id = :job_id
                 ");
+
                 $removeStmt->execute([
                     ":student_id" => (int)$_SESSION["user_id"],
                     ":job_id" => $postedJobId
                 ]);
+
                 $_SESSION["saved_job_notice"] = "Lowongan dihapus dari simpanan.";
             }
+
         } catch (PDOException $ex) {
+
             error_log("Saved jobs detail error: " . $ex->getMessage());
-            $_SESSION["saved_job_notice"] = "Tidak dapat memperbarui simpanan. Pastikan profil mahasiswa tersedia.";
+
+            $_SESSION["saved_job_notice"] =
+                "Tidak dapat memperbarui simpanan. Pastikan profil mahasiswa tersedia.";
         }
     }
 
@@ -69,6 +88,7 @@ $savedNotice = $_SESSION["saved_job_notice"] ?? "";
 unset($_SESSION["saved_job_notice"]);
 
 if ($jobId) {
+
     $stmt = $pdo->prepare("
         SELECT
             j.id,
@@ -92,18 +112,22 @@ if ($jobId) {
         WHERE j.id = :id
         LIMIT 1
     ");
+
     $stmt->execute(["id" => $jobId]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($row) {
+
         $row["initial"] = strtoupper(mb_substr($row["company"], 0, 1));
         $row["country"] = "Indonesia";
+
         $row["qualifications"] = preg_split(
-            '/\\r\\n|\\r|\\n/',
+            '/\r\n|\r|\n/',
             trim((string)$row["qualifications"]),
             -1,
             PREG_SPLIT_NO_EMPTY
         );
+
         $job = $row;
     }
 }
@@ -113,30 +137,41 @@ if (!$job) {
 }
 
 $isJobSaved = false;
+
 if ($job) {
-    $checkSavedStmt = $pdo->prepare("SELECT id FROM saved_jobs WHERE student_id = :student_id AND job_id = :job_id LIMIT 1");
+
+    $checkSavedStmt = $pdo->prepare("
+        SELECT id
+        FROM saved_jobs
+        WHERE student_id = :student_id
+        AND job_id = :job_id
+        LIMIT 1
+    ");
+
     $checkSavedStmt->execute([
         ":student_id" => (int)$_SESSION["user_id"],
         ":job_id" => (int)$job["id"]
     ]);
+
     $isJobSaved = (bool)$checkSavedStmt->fetchColumn();
 }
 ?>
-<!DOCTYPE html>
-<html lang="id">
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>
         <?php echo $job ? e($job["position"]) : "Lowongan Tidak Ditemukan"; ?>
         | CareerMap
     </title>
 
-    <link rel="stylesheet" href="../assets/css/detail-lowongan.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/detail-lowongan.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
 
 </head>
 
@@ -144,66 +179,26 @@ if ($job) {
 
 <div class="layout">
 
-    <aside class="sidebar">
-
-        <div class="brand">
-            <img src="../assets/images/logo-uajy.jpg"
-                 alt="Logo Universitas Atma Jaya Yogyakarta">
-            <span>CareerMap</span>
-        </div>
-
-        <div class="role-label">
-            MAHASISWA
-        </div>
-
-        <nav class="navigation">
-
-            <a href="dashboard.php" class="nav-link">
-                Dashboard
-            </a>
-
-            <a href="cari_lowongan.php" class="nav-link active">
-                Cari Lowongan
-            </a>
-
-            <a href="lamaran_saya.php" class="nav-link">
-                Lamaran Saya
-            </a>
-
-            <a href="lowongan_disimpan.php" class="nav-link">
-                Lowongan Disimpan
-            </a>
-
-            <a href="profile.php" class="nav-link">
-                Profil Saya
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a href="index.php" class="menu-item">
-    Bantuan & Pusat Dukungan
-</a>
-
-            <a href="../auth/logout.php" class="logout">
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
+    <?php
+    $activePage = "cari_lowongan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
 
-    <main class="main-content">
+    <div class="main-content">
 
         <?php if ($savedNotice !== ""): ?>
-            <div class="saved-notice"><?php echo e($savedNotice); ?></div>
+
+            <div class="saved-notice">
+                <?php echo e($savedNotice); ?>
+            </div>
+
         <?php endif; ?>
+
 
         <?php if (!$job): ?>
 
-            <section class="not-found">
+            <div class="not-found">
 
                 <h1>Lowongan Tidak Ditemukan</h1>
 
@@ -216,11 +211,12 @@ if ($job) {
                     Kembali ke Cari Lowongan
                 </a>
 
-            </section>
+            </div>
 
         <?php else: ?>
 
-            <header class="page-header">
+
+            <div class="page-header">
 
                 <div>
 
@@ -236,13 +232,13 @@ if ($job) {
                     <?php echo e($initialUser); ?>
                 </div>
 
-            </header>
+            </div>
 
 
             <div class="detail-layout">
 
 
-                <section class="job-information-card">
+                <div class="job-information-card">
 
                     <div class="job-header">
 
@@ -265,23 +261,54 @@ if ($job) {
                         </div>
 
                         <div class="job-header-actions">
-                            <form method="POST" action="detail_lowongan.php?id=<?php echo (int)$job["id"]; ?>">
-                                <input type="hidden" name="csrf_token" value="<?php echo e($_SESSION["csrf_saved_jobs"]); ?>">
-                                <input type="hidden" name="job_id" value="<?php echo (int)$job["id"]; ?>">
-                                <button type="submit" name="saved_action" value="<?php echo $isJobSaved ? "remove" : "save"; ?>" class="detail-save-button <?php echo $isJobSaved ? "is-saved" : ""; ?>">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A2.75 2.75 0 0 1 8.75 2h6.5A2.75 2.75 0 0 1 18 4.75V22l-6-3.8L6 22V4.75Z"/></svg>
+
+                            <form
+                                method="post"
+                                action="detail_lowongan.php?id=<?php echo (int)$job["id"]; ?>"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="<?php echo e($_SESSION["csrf_saved_jobs"]); ?>"
+                                />
+
+                                <input
+                                    type="hidden"
+                                    name="job_id"
+                                    value="<?php echo (int)$job["id"]; ?>"
+                                />
+
+                                <button
+                                    type="submit"
+                                    name="saved_action"
+                                    value="<?php echo $isJobSaved ? "remove" : "save"; ?>"
+                                    class="detail-save-button <?php echo $isJobSaved ? "is-saved" : ""; ?>"
+                                >
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 4.75A2.75 2.75 0 0 1 8.75 2h6.5A2.75 2.75 0 0 1 18 4.75V22l-6-3.8L6 22V4.75Z" />
+                                    </svg>
+
                                     <?php echo $isJobSaved ? "Tersimpan" : "Simpan Lowongan"; ?>
+
                                 </button>
+
                             </form>
-                            <a href="laporkan_lowongan.php?id=<?php echo (int)$job["id"]; ?>" class="report-button">
+
+                            <a
+                                href="laporkan_lowongan.php?id=<?php echo (int)$job["id"]; ?>"
+                                class="report-button"
+                            >
                                 Laporkan Lowongan
                             </a>
+
                         </div>
 
                     </div>
 
 
-                    <section class="information-section">
+                    <div class="information-section">
 
                         <h3>Deskripsi Pekerjaan</h3>
 
@@ -289,10 +316,10 @@ if ($job) {
                             <?php echo e($job["description"]); ?>
                         </p>
 
-                    </section>
+                    </div>
 
 
-                    <section class="information-section">
+                    <div class="information-section">
 
                         <h3>Kualifikasi</h3>
 
@@ -308,10 +335,10 @@ if ($job) {
 
                         </ul>
 
-                    </section>
+                    </div>
 
 
-                    <section class="information-section job-meta-section">
+                    <div class="information-section job-meta-section">
 
                         <h3>Informasi Lowongan</h3>
 
@@ -334,14 +361,14 @@ if ($job) {
 
                         </div>
 
-                    </section>
+                    </div>
 
-                </section>
+                </div>
 
 
-                <aside class="right-column">
+                <div class="right-column">
 
-                    <section class="company-location-card">
+                    <div class="company-location-card">
 
                         <h3>Lokasi Perusahaan</h3>
 
@@ -374,7 +401,7 @@ if ($job) {
                             </p>
 
                             <a
-                                href="https://www.google.com/maps/search/?api=1&query=<?php echo rawurlencode($job["company"] . ", " . $job["location"] . ", " . $job["country"]); ?>"
+                                href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode($job["company"] . ", " . $job["location"] . ", " . $job["country"]); ?>"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="direction-link"
@@ -384,7 +411,7 @@ if ($job) {
 
                         </div>
 
-                    </section>
+                    </div>
 
 
                     <a
@@ -394,13 +421,13 @@ if ($job) {
                         Lamar Sekarang
                     </a>
 
-                </aside>
+                </div>
 
             </div>
 
         <?php endif; ?>
 
-    </main>
+    </div>
 
 </div>
 

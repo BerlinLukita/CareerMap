@@ -92,11 +92,12 @@ if ($company_id && $company_id > 0) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>
         <?php echo $company
@@ -105,7 +106,7 @@ if ($company_id && $company_id > 0) {
         ?>
     </title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
 </head>
 <body>
 
@@ -114,7 +115,7 @@ if ($company_id && $company_id > 0) {
         <div class="navbar-container">
 
             <a href="index.php" class="logo">
-                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                 <span class="logo-text">
                     <strong>CareerMap</strong>
@@ -394,7 +395,7 @@ if ($company_id && $company_id > 0) {
                     </span>
 
                     <h1>
-                        Kenali perusahaan,<br>
+                        Kenali perusahaan,<br />
                         temukan tempat berkembang.
                     </h1>
 
@@ -571,7 +572,7 @@ if ($company_id && $company_id > 0) {
             <div class="footer-brand">
 
                 <div class="footer-logo">
-                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                     <div>
                         <h3>CareerMap</h3>

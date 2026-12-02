@@ -7,7 +7,8 @@ if (!isset($_SESSION["user_id"]) || ($_SESSION["role"] ?? "") !== "student") {
     exit;
 }
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
+
 $userId = (int) $_SESSION["user_id"];
 
 function e($v): string {
@@ -224,80 +225,36 @@ $photo = !empty($profile["photo_path"])
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Edit Profil Saya | CareerMap</title>
+    <title>Edit Profil Saya | CareerMap</title>
 
-<link rel="stylesheet" href="../assets/css/profile_mahasiswa.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/profile_mahasiswa.css" />
 
 </head>
 
 <body>
 
-<div class="cm-layout">
+<div class="layout cm-layout">
 
-
-    <!-- SIDEBAR -->
-    <aside class="cm-sidebar">
-
-        <a href="dashboard.php" class="cm-brand">
-
-            <img
-                src="../assets/images/logo-uajy-transparan.png"
-                alt="Logo Atma Jaya"
-            >
-
-            <span>CareerMap</span>
-
-        </a>
-
-
-        <div class="cm-role">MAHASISWA</div>
-
-
-        <nav class="cm-menu">
-
-            <a href="dashboard.php">Dashboard</a>
-
-            <a href="cari_lowongan.php">Cari Lowongan</a>
-
-            <a href="lamaran_saya.php">Lamaran Saya</a>
-
-            <a href="lowongan_disimpan.php">Lowongan Disimpan</a>
-
-            <a href="profile.php" class="active">Profil Saya</a>
-
-        </nav>
-
-
-        <div class="cm-sidebar-bottom">
-
-            <!-- LINK BANTUAN SUDAH DIPERBAIKI -->
-            <a href="index.php">
-                Bantuan &amp; Pusat Dukungan
-            </a>
-
-            <a href="../auth/logout.php">
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
-
+    <?php
+    $activePage = "profile";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
 
     <!-- KONTEN UTAMA -->
-    <main class="cm-main">
+    <div class="main-content cm-main">
 
 
-        <header class="cm-page-header">
+        <div class="cm-page-header">
 
             <h1>Edit Profil Saya</h1>
 
@@ -305,24 +262,23 @@ $photo = !empty($profile["photo_path"])
                 Ubah informasi profil yang ditampilkan kepada perusahaan.
             </p>
 
-        </header>
+        </div>
 
 
         <?php if ($error): ?>
 
             <div class="cm-alert error">
-                <?= e($error) ?>
+                <?php echo e($error); ?>
             </div>
 
         <?php endif; ?>
 
 
-
-        <section class="cm-edit-panel">
+        <div class="cm-edit-panel">
 
 
             <form
-                method="POST"
+                method="post"
                 enctype="multipart/form-data"
                 class="cm-edit-card"
             >
@@ -339,7 +295,6 @@ $photo = !empty($profile["photo_path"])
                 </div>
 
 
-
                 <!-- FORM INFORMASI PROFIL -->
                 <div class="cm-edit-grid">
 
@@ -354,12 +309,11 @@ $photo = !empty($profile["photo_path"])
                             type="text"
                             id="name"
                             name="name"
-                            value="<?= e($profile["name"]) ?>"
-                            required
-                        >
+                            value="<?php echo e($profile["name"]); ?>"
+                            required="required"
+                        />
 
                     </div>
-
 
 
                     <div class="cm-field">
@@ -371,12 +325,11 @@ $photo = !empty($profile["photo_path"])
                         <input
                             type="email"
                             id="email"
-                            value="<?= e($profile["email"]) ?>"
-                            disabled
-                        >
+                            value="<?php echo e($profile["email"]); ?>"
+                            disabled="disabled"
+                        />
 
                     </div>
-
 
 
                     <div class="cm-field">
@@ -389,12 +342,11 @@ $photo = !empty($profile["photo_path"])
                             type="text"
                             id="nim"
                             name="nim"
-                            value="<?= e($profile["nim"]) ?>"
-                            required
-                        >
+                            value="<?php echo e($profile["nim"]); ?>"
+                            required="required"
+                        />
 
                     </div>
-
 
 
                     <div class="cm-field">
@@ -407,12 +359,11 @@ $photo = !empty($profile["photo_path"])
                             type="text"
                             id="study_program"
                             name="study_program"
-                            value="<?= e($profile["study_program"]) ?>"
-                            required
-                        >
+                            value="<?php echo e($profile["study_program"]); ?>"
+                            required="required"
+                        />
 
                     </div>
-
 
 
                     <div class="cm-field full">
@@ -426,14 +377,13 @@ $photo = !empty($profile["photo_path"])
                             id="portfolio_url"
                             name="portfolio_url"
                             placeholder="https://linkedin.com/in/nama"
-                            value="<?= e($profile["portfolio_url"]) ?>"
-                        >
+                            value="<?php echo e($profile["portfolio_url"]); ?>"
+                        />
 
                     </div>
 
 
                 </div>
-
 
 
                 <!-- FOTO PROFIL -->
@@ -453,18 +403,17 @@ $photo = !empty($profile["photo_path"])
                             <?php if ($photo): ?>
 
                                 <img
-                                    src="<?= $photo ?>"
+                                    src="<?php echo $photo; ?>"
                                     alt="Foto profil"
-                                >
+                                />
 
                             <?php else: ?>
 
-                                <span><?= e($initials) ?></span>
+                                <span><?php echo e($initials); ?></span>
 
                             <?php endif; ?>
 
                         </div>
-
 
 
                         <div class="cm-photo-control">
@@ -482,8 +431,8 @@ $photo = !empty($profile["photo_path"])
                                 id="photo"
                                 name="photo"
                                 accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                                hidden
-                            >
+                                hidden="hidden"
+                            />
 
 
                             <small>
@@ -499,7 +448,6 @@ $photo = !empty($profile["photo_path"])
                     </div>
 
                 </div>
-
 
 
                 <!-- TOMBOL -->
@@ -525,71 +473,15 @@ $photo = !empty($profile["photo_path"])
 
             </form>
 
-        </section>
+        </div>
 
 
-    </main>
+    </div>
 
 </div>
 
 
-
-<!-- JAVASCRIPT PREVIEW FOTO -->
-<script>
-
-const photoInput = document.getElementById("photo");
-
-const preview = document.getElementById("photo-preview");
-
-const photoName = document.getElementById("photo-name");
-
-
-photoInput.addEventListener("change", function () {
-
-    if (!this.files.length) return;
-
-    const file = this.files[0];
-
-    if (
-        !["image/jpeg", "image/png"].includes(file.type) ||
-        file.size > 2 * 1024 * 1024
-    ) {
-
-        alert("Foto harus JPG atau PNG dengan ukuran maksimal 2 MB.");
-
-        this.value = "";
-
-        photoName.textContent = "";
-
-        return;
-
-    }
-
-
-    photoName.textContent = file.name;
-
-
-    const reader = new FileReader();
-
-    reader.onload = e => {
-
-        preview.innerHTML = "";
-
-        const img = document.createElement("img");
-
-        img.src = e.target.result;
-
-        img.alt = "Pratinjau foto profil";
-
-        preview.appendChild(img);
-
-    };
-
-    reader.readAsDataURL(file);
-
-});
-
-</script>
+<script type="text/javascript" src="../assets/js/edit-profile.js"></script>
 
 </body>
 </html>

@@ -706,12 +706,7 @@ body {
     line-height: 1.6;
 }
 
-.cm-field input:focus,
-.cm-field select:focus,
-.cm-field textarea:focus {
-    border-color: #3979bd;
-    box-shadow: 0 0 0 3px rgba(57,121,189,.10);
-}
+
 
 .cm-topic-field {
     max-width: 440px;

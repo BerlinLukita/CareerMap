@@ -874,17 +874,18 @@ if ($vStatus === 'verified') {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
-    >
+     />
 
     <title>
         <?= $is_edit_mode
@@ -896,12 +897,12 @@ if ($vStatus === 'verified') {
     <link
         rel="stylesheet"
         href="../assets/css/profile-perusahaan.css?v=2"
-    >
+     />
 
     <link
         rel="stylesheet"
         href="../assets/css/company-sidebar.css?v=1"
-    >
+     />
 
 </head>
 
@@ -914,7 +915,7 @@ if ($vStatus === 'verified') {
 
     <!-- KONTEN UTAMA -->
 
-    <main class="main-content">
+    <div class="main-content">
 
         <?php if ($is_edit_mode): ?>
 
@@ -944,7 +945,7 @@ if ($vStatus === 'verified') {
             <?php endif; ?>
 
 
-            <section class="profile-outer-card">
+            <div class="profile-outer-card">
 
                 <div class="edit-inner-card">
 
@@ -967,7 +968,7 @@ if ($vStatus === 'verified') {
                             type="hidden"
                             name="action"
                             value="save_profile"
-                        >
+                         />
 
 
                         <div class="edit-grid">
@@ -992,7 +993,7 @@ if ($vStatus === 'verified') {
                                         $_POST['company_name']
                                         ?? $profile['company_name']
                                     ) ?>"
-                                    required
+                                    required="required"
                                 >
 
                             </div>
@@ -1087,7 +1088,7 @@ if ($vStatus === 'verified') {
                                     name="verification_doc"
                                     accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
                                     style="display:none;"
-                                >
+                                 />
 
                                 <div class="doc-upload-row">
 
@@ -1247,7 +1248,7 @@ if ($vStatus === 'verified') {
                                         name="logo_file"
                                         accept=".jpg,.jpeg,.png,.webp"
                                         style="display:none;"
-                                    >
+                                     />
 
 
                                     <button
@@ -1287,7 +1288,7 @@ if ($vStatus === 'verified') {
 
                 </div>
 
-            </section>
+            </div>
 
 
         <?php else: ?>
@@ -1328,7 +1329,7 @@ if ($vStatus === 'verified') {
             <?php endif; ?>
 
 
-            <section class="profile-outer-card">
+            <div class="profile-outer-card">
 
                 <div class="profile-view-grid">
 
@@ -1556,7 +1557,7 @@ if ($vStatus === 'verified') {
                                 type="hidden"
                                 name="action"
                                 value="upload_logo_quick"
-                            >
+                             />
 
                             <input
                                 type="file"
@@ -1564,7 +1565,7 @@ if ($vStatus === 'verified') {
                                 id="quickLogoInput"
                                 accept=".jpg,.jpeg,.png,.webp"
                                 style="display:none;"
-                            >
+                             />
 
                             <div class="upload-logo-row">
 
@@ -1584,132 +1585,18 @@ if ($vStatus === 'verified') {
 
                 </div>
 
-            </section>
+            </div>
 
         <?php endif; ?>
 
-    </main>
+    </div>
 
 
     <!-- ==================================
          JAVASCRIPT
          ================================== -->
 
-    <script>
-
-        (function () {
-
-            // Upload logo cepat
-            const btnUnggahLogo =
-                document.getElementById('btnUnggahLogo');
-
-            const quickLogoInput =
-                document.getElementById('quickLogoInput');
-
-            const quickLogoForm =
-                document.getElementById('quickLogoForm');
-
-
-            if (
-                btnUnggahLogo &&
-                quickLogoInput &&
-                quickLogoForm
-            ) {
-
-                btnUnggahLogo.addEventListener('click', () => {
-                    quickLogoInput.click();
-                });
-
-                quickLogoInput.addEventListener('change', () => {
-
-                    if (
-                        quickLogoInput.files &&
-                        quickLogoInput.files.length > 0
-                    ) {
-                        quickLogoForm.submit();
-                    }
-
-                });
-            }
-
-
-            // Ganti foto profil
-            const btnGantiFoto =
-                document.getElementById('btnGantiFoto');
-
-            const logoFileInput =
-                document.getElementById('logoFileInput');
-
-            const editSquarePreview =
-                document.getElementById('editSquarePreview');
-
-
-            if (btnGantiFoto && logoFileInput) {
-
-                btnGantiFoto.addEventListener('click', () => {
-                    logoFileInput.click();
-                });
-
-                logoFileInput.addEventListener('change', () => {
-
-                    const file = logoFileInput.files &&
-                        logoFileInput.files[0];
-
-                    if (!file || !editSquarePreview) {
-                        return;
-                    }
-
-                    const reader = new FileReader();
-
-                    reader.onload = (ev) => {
-
-                        editSquarePreview.innerHTML =
-                            '<img src="' +
-                            ev.target.result +
-                            '" alt="Preview Logo">';
-
-                    };
-
-                    reader.readAsDataURL(file);
-
-                });
-
-            }
-
-
-            // Pilih dokumen verifikasi
-            const btnPilihDokumen =
-                document.getElementById('btnPilihDokumen');
-
-            const verificationDocInput =
-                document.getElementById('verificationDocInput');
-
-            const selectedDocName =
-                document.getElementById('selectedDocName');
-
-
-            if (btnPilihDokumen && verificationDocInput) {
-
-                btnPilihDokumen.addEventListener('click', () => {
-                    verificationDocInput.click();
-                });
-
-                verificationDocInput.addEventListener('change', () => {
-
-                    const file = verificationDocInput.files &&
-                        verificationDocInput.files[0];
-
-                    if (file && selectedDocName) {
-                        selectedDocName.textContent = file.name;
-                    }
-
-                });
-
-            }
-
-        })();
-
-    </script>
+    <script type="text/javascript" src="../assets/js/company-profile.js"></script>
 
 </body>
 </html>

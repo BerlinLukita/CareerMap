@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -6,7 +7,7 @@ if (!isset($_SESSION["user_id"]) || ($_SESSION["role"] ?? "") !== "student") {
     exit;
 }
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 function e($value) {
     return htmlspecialchars((string)($value ?? ""), ENT_QUOTES, "UTF-8");
@@ -30,6 +31,7 @@ $sql = "
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute(["student_id" => $studentId]);
+
 $applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $totalApplications = count($applications);
 
@@ -67,64 +69,100 @@ function formatDate($date) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lamaran Saya - CareerMap</title>
-    <link rel="stylesheet" href="../assets/css/lamaran.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lamaran Saya | CareerMap</title>
+
+    <!-- CSS HALAMAN -->
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/lamaran.css"
+    />
+
+    <!-- CSS SIDEBAR BERSAMA -->
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/mahasiswa-sidebar.css"
+    />
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin="anonymous"
+    />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+        type="text/css"
+    />
+
 </head>
 
 <body>
-<div class="dashboard-layout">
-    <aside class="sidebar">
-        <div class="sidebar-logo">
-            <span class="brand-logo-circle">
-                <img src="../assets/images/logo-uajy.jpg" alt="Logo UAJY">
-            </span>
-            <span class="brand-name">CareerMap</span>
-        </div>
 
-        <div class="sidebar-label">MAHASISWA</div>
+<div class="layout">
 
-        <nav class="sidebar-menu">
-            <a href="dashboard.php" class="menu-item">Dashboard</a>
-            <a href="cari_lowongan.php" class="menu-item">Cari Lowongan</a>
-            <a href="lamaran_saya.php" class="menu-item active" aria-current="page">Lamaran Saya</a>
-            <a href="lowongan_disimpan.php" class="menu-item">Lowongan Disimpan</a>
-            <a href="profile.php" class="menu-item">Profil Saya</a>
-        </nav>
+    <!-- SIDEBAR MAHASISWA -->
 
-        <div class="sidebar-bottom">
-            <a href="index.php" class="menu-item">Bantuan &amp; Pusat Dukungan</a>
-            <a href="../auth/logout.php" class="menu-item logout">Keluar</a>
-        </div>
-    </aside>
+    <?php
+    $activePage = "lamaran_saya";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
-    <main class="main-content">
-        <header class="page-header">
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <div class="page-header">
+
             <div>
-                <h1>Lamaran Saya</h1>
-                <p>Pantau perkembangan proses rekrutmenmu.</p>
-            </div>
-        </header>
 
-        <section class="application-container">
+                <h1>Lamaran Saya</h1>
+
+                <p>
+                    Pantau perkembangan proses rekrutmenmu.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="application-container">
+
             <div class="application-heading">
+
                 <h2>Daftar Lamaran</h2>
+
                 <span class="total-badge">
                     <?php echo $totalApplications; ?> Lamaran
                 </span>
+
             </div>
 
+
             <?php if ($totalApplications > 0): ?>
+
                 <div class="table-wrapper">
+
                     <table class="application-table">
+
                         <thead>
+
                             <tr>
                                 <th>Posisi</th>
                                 <th>Perusahaan</th>
@@ -132,47 +170,84 @@ function formatDate($date) {
                                 <th>Status</th>
                                 <th>Aksi</th>
                             </tr>
+
                         </thead>
+
+
                         <tbody>
+
                             <?php foreach ($applications as $application): ?>
+
                                 <tr>
+
                                     <td class="position-cell">
                                         <?php echo e($application["title"]); ?>
                                     </td>
-                                    <td><?php echo e($application["company_name"]); ?></td>
-                                    <td><?php echo e(formatDate($application["applied_at"])); ?></td>
+
                                     <td>
+                                        <?php echo e($application["company_name"]); ?>
+                                    </td>
+
+                                    <td>
+                                        <?php echo e(formatDate($application["applied_at"])); ?>
+                                    </td>
+
+                                    <td>
+
                                         <span class="status-badge status-<?php echo e($application["status"]); ?>">
                                             <?php echo e(statusLabel($application["status"])); ?>
                                         </span>
+
                                     </td>
+
                                     <td>
+
                                         <a
                                             href="detail_lamaran.php?id=<?php echo (int) $application["application_id"]; ?>"
                                             class="detail-button"
                                         >
                                             Detail <span aria-hidden="true">→</span>
                                         </a>
+
                                     </td>
+
                                 </tr>
+
                             <?php endforeach; ?>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
+
             <?php else: ?>
+
+
                 <div class="empty-state">
+
                     <h3>Belum Ada Lamaran</h3>
+
                     <p>
                         Kamu belum mengirim lamaran pekerjaan.
                         Temukan lowongan yang sesuai dan mulai melamar.
                     </p>
+
                     <a href="cari_lowongan.php" class="detail-button">
                         Cari Lowongan <span aria-hidden="true">→</span>
                     </a>
+
                 </div>
+
+
             <?php endif; ?>
-        </section>
-    </main>
+
+        </div>
+
+    </div>
+
 </div>
+
 </body>
 </html>

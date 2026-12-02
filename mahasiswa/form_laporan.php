@@ -1,7 +1,8 @@
+
 <?php
 session_start();
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 // ==========================================
 // 1. CEK LOGIN MAHASISWA
@@ -205,19 +206,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Laporkan Lowongan | CareerMap</title>
 
     <!-- CSS KHUSUS FORM LAPORAN -->
-    <link rel="stylesheet" href="../assets/css/form-laporan.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/mahasiswa-sidebar.css"
+    />
+
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/form-laporan.css"
+    />
 
 </head>
 
@@ -229,63 +240,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
          SIDEBAR
     =================================== -->
 
-    <aside class="sidebar">
-
-        <div class="brand">
-
-            <img
-                src="../assets/images/logo-uajy.jpg"
-                alt="Logo CareerMap"
-            >
-
-            <span>CareerMap</span>
-
-        </div>
-
-        <div class="role-label">
-            MAHASISWA
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="dashboard.php" class="menu-item">
-                <span>Dashboard</span>
-            </a>
-
-            <a href="cari_lowongan.php" class="menu-item">
-                <span>Cari Lowongan</span>
-            </a>
-
-            <a href="lamaran_saya.php" class="menu-item">
-                <span>Lamaran Saya</span>
-            </a>
-
-            <a href="profile.php" class="menu-item">
-                <span>Profil Saya</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="../auth/logout.php" class="menu-item">
-                <span>Keluar</span>
-            </a>
-
-        </div>
-
-    </aside>
+    <?php
+    $activePage = "cari_lowongan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
 
     <!-- ==================================
          KONTEN UTAMA
     =================================== -->
 
-    <main class="main-content">
+    <div class="main-content">
 
         <!-- HEADER -->
 
-        <header class="page-header">
+        <div class="page-header">
 
             <div>
 
@@ -298,7 +267,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             </div>
 
-        </header>
+        </div>
 
 
         <!-- CONTAINER FORM -->
@@ -386,7 +355,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                          FORM LAPORAN
                     =================================== -->
 
-                    <form method="POST" action="">
+                    <form method="post" action="">
 
                         <!-- TOKEN KEAMANAN -->
 
@@ -394,7 +363,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             type="hidden"
                             name="csrf_token"
                             value="<?php echo e($csrfToken); ?>"
-                        >
+                        />
 
                         <!-- ID LOWONGAN -->
 
@@ -402,7 +371,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             type="hidden"
                             name="job_id"
                             value="<?php echo (int)$job["id"]; ?>"
-                        >
+                        />
 
 
                         <!-- LOWONGAN YANG DILAPORKAN -->
@@ -419,8 +388,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 value="<?php
                                     echo e($job["title"] . " - " . $companyName);
                                 ?>"
-                                readonly
-                            >
+                                readonly="readonly"
+                            />
 
                         </div>
 
@@ -436,7 +405,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             <select
                                 name="reason"
                                 id="reason"
-                                required
+                                required="required"
                             >
 
                                 <option value="">
@@ -449,7 +418,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                         value="<?php echo e($item); ?>"
                                         <?php
                                             echo ($reason === $item)
-                                                ? "selected"
+                                                ? 'selected="selected"'
                                                 : "";
                                         ?>
                                     >
@@ -476,7 +445,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 id="description"
                                 rows="6"
                                 placeholder="Jelaskan alasan kamu melaporkan lowongan ini..."
-                                required
+                                required="required"
                             ><?php echo e($description); ?></textarea>
 
                             <small>
@@ -530,7 +499,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         </div>
 
-    </main>
+    </div>
 
 </div>
 

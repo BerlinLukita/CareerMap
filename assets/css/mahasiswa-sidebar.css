@@ -1,0 +1,397 @@
+
+/* =========================================
+   SIDEBAR MAHASISWA - CAREERMAP
+========================================= */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    width: 225px;
+    min-width: 225px;
+    height: 100vh;
+    padding: 20px 14px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #133863;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.sidebar .brand {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 28px;
+    padding: 4px 8px 24px;
+
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sidebar .brand::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 9px;
+    right: 9px;
+    height: 1px;
+    background: rgba(255,255,255,.2);
+}
+
+.sidebar .brand img {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    padding: 1px;
+}
+
+.sidebar .brand span {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* =========================================
+   ROLE LABEL
+========================================= */
+
+.sidebar .role-label {
+    margin: 0 0 12px;
+    padding: 0 9px;
+
+    color: #b9cbe3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.sidebar .navigation {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 7px;
+
+    margin: 0;
+    padding: 0;
+
+    min-height: 0;
+}
+
+.sidebar .navigation .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 0 16px;
+
+    box-sizing: border-box;
+    border-radius: 9px;
+
+    color: #e0e9f6;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+
+    transition: background .2s, color .2s;
+}
+
+.sidebar .navigation .nav-link::before {
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 20px;
+
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+.sidebar .navigation .nav-link:nth-child(1)::before {
+    content: "▦";
+}
+
+.sidebar .navigation .nav-link:nth-child(2)::before {
+    content: "⌕";
+    font-size: 22px;
+}
+
+.sidebar .navigation .nav-link:nth-child(3)::before {
+    content: "▤";
+}
+
+.sidebar .navigation .nav-link:nth-child(4)::before {
+    content: "▣";
+}
+
+.sidebar .navigation .nav-link:nth-child(5)::before {
+    content: "◎";
+}
+
+.sidebar .navigation .nav-link:hover {
+    background: rgba(255,255,255,.08);
+    color: #fff;
+}
+
+.sidebar .navigation .nav-link.active {
+    background: #234d7d;
+    color: #fff;
+    font-weight: 700;
+}
+
+
+/* FOOTER SIDEBAR CAREERMAP */
+.sidebar .sidebar-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+
+    width: 100% !important;
+    margin: auto 0 0 !important;
+    padding: 24px 0 5px !important;
+
+    box-sizing: border-box !important;
+    border-top: 1px solid rgba(255,255,255,.2) !important;
+}
+
+.sidebar .sidebar-footer a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+
+    width: 100% !important;
+    min-height: 38px !important;
+    padding: 0 9px !important;
+
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+
+    color: #e0e9f6 !important;
+    background: transparent !important;
+
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+}
+
+.sidebar .sidebar-footer a:first-child::before {
+    content: "?";
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: #fff;
+    font-size: 17px;
+}
+
+.sidebar .sidebar-footer a.active {
+    background: #234d7d !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+.sidebar .sidebar-footer a.logout {
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.sidebar .sidebar-footer a.logout::before {
+    content: "⇥";
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    color: #fff;
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .sidebar .sidebar-footer {
+        display: none !important;
+    }
+}
+
+
+
+/* FOOTER: gunakan ukuran dan gaya yang sama dengan menu navigasi */
+.sidebar .sidebar-footer {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin: auto 0 0;
+    padding: 24px 0 5px;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.sidebar .sidebar-footer a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 9px;
+    color: #e0e9f6;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+}
+
+.sidebar .sidebar-footer a:first-child::before {
+    content: "?";
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 20px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+.sidebar .sidebar-footer a.active {
+    background: #234d7d;
+    color: #fff;
+    font-weight: 700;
+}
+
+.sidebar .sidebar-footer a.logout {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar .sidebar-footer a.logout::before {
+    content: "⇥";
+    display: inline-flex;
+    flex: 0 0 18px;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 20px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.sidebar .sidebar-footer a:hover {
+    background: rgba(255,255,255,.08);
+    color: #fff;
+}
+
+/* Konten utama */
+.main-content {
+    width: calc(100% - 225px);
+    min-width: 0;
+    margin-left: 225px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        padding: 15px 16px 12px;
+        gap: 10px;
+        overflow: visible;
+    }
+    .sidebar .brand {
+        margin: 0 0 4px;
+        padding: 4px 8px 8px;
+    }
+    .sidebar .brand::after,
+    .sidebar .role-label {
+        display: none;
+    }
+    .sidebar .navigation {
+        flex: 0 0 auto;
+        flex-direction: row;
+        gap: 6px;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 2px 0 7px;
+    }
+    .sidebar .navigation .nav-link {
+        flex: 0 0 auto;
+        width: auto;
+        min-height: 38px;
+        padding: 9px 13px;
+        white-space: nowrap;
+    }
+    .sidebar .sidebar-footer {
+        display: none;
+    }
+    .main-content {
+        width: 100%;
+        margin: 0;
+    }
+}
+@media (max-width: 560px) {
+    .sidebar { padding: 13px 12px; }
+    .sidebar .brand span { font-size: 15px; }
+    .sidebar .navigation .nav-link {
+        min-height: 36px;
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+/* HOVER KELUAR - SAMA SEPERTI SIDEBAR ADMIN/PERUSAHAAN */
+.sidebar .sidebar-footer a.logout:hover {
+    background: #8c3030 !important;
+    color: #ffffff !important;
+}
+
+.sidebar .sidebar-footer a.logout:hover::before {
+    color: #ffffff !important;
+}

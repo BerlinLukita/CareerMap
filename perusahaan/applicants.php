@@ -284,12 +284,14 @@ if ($process_id > 0) {
                 a.*,
                 j.title AS job_title,
                 u.name AS applicant_name,
-                u.email AS applicant_email
+                u.email AS applicant_email,
+                sp.cv_path AS current_cv_path
             FROM applications a
             JOIN job_vacancies j
                 ON a.job_id = j.id
             JOIN users u
                 ON a.student_id = u.id
+            LEFT JOIN student_profiles sp ON sp.user_id = a.student_id
             WHERE a.id = :aid
             AND j.company_id = :cid
             LIMIT 1
@@ -471,12 +473,14 @@ if (!$detail_candidate) {
                 a.*,
                 j.title AS job_title,
                 u.name AS applicant_name,
-                u.email AS applicant_email
+                u.email AS applicant_email,
+                sp.cv_path AS current_cv_path
             FROM applications a
             JOIN job_vacancies j
                 ON a.job_id = j.id
             JOIN users u
                 ON a.student_id = u.id
+            LEFT JOIN student_profiles sp ON sp.user_id = a.student_id
             $whereSql
             ORDER BY a.applied_at DESC
             LIMIT :limit OFFSET :offset
@@ -600,17 +604,17 @@ if (!$detail_candidate) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
     <meta
         name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+        content="width=device-width, initial-scale=1.0" />
 
     <title>
         <?= $detail_candidate
@@ -621,13 +625,11 @@ if (!$detail_candidate) {
 
     <link
         rel="stylesheet"
-        href="../assets/css/pelamar.css?v=1"
-    >
+        href="../assets/css/pelamar.css?v=1" />
 
     <link
         rel="stylesheet"
-        href="../assets/css/company-sidebar.css?v=1"
-    >
+        href="../assets/css/company-sidebar.css?v=1" />
 
 </head>
 
@@ -640,7 +642,7 @@ if (!$detail_candidate) {
 
     <!-- KONTEN UTAMA -->
 
-    <main class="main-content">
+    <div class="main-content">
 
         <?php if ($detail_candidate): ?>
 
@@ -701,13 +703,13 @@ if (!$detail_candidate) {
             $dStatus = $detail_candidate['status'] ?? 'submitted';
 
             $cvFile = basename(
-                $detail_candidate['cv_path'] ?? 'CV_Kandidat.pdf'
+                $detail_candidate['current_cv_path'] ?? 'CV_Kandidat.pdf'
             );
 
             ?>
 
 
-            <section class="detail-outer-card">
+            <div class="detail-outer-card">
 
                 <div class="detail-inner-card">
 
@@ -750,7 +752,7 @@ if (!$detail_candidate) {
 
                                 <?= htmlspecialchars($detail_candidate['university']) ?>
 
-                                <br>
+                                <br />
 
                                 Melamar posisi
 
@@ -809,7 +811,7 @@ if (!$detail_candidate) {
                                             data-edu-sub="<?= htmlspecialchars($detail_candidate['major']) ?>"
                                             data-skills="<?= htmlspecialchars($detail_candidate['skills']) ?>"
                                             data-exp="<?= htmlspecialchars($detail_candidate['experience']) ?>"
-                                            data-cv-url="<?= htmlspecialchars('../' . ltrim($detail_candidate['cv_path'] ?? '', '/')) ?>"
+                                            data-cv-url="<?= htmlspecialchars('/CareerMap/' . ltrim($detail_candidate['current_cv_path'] ?? '', '/'), ENT_QUOTES, 'UTF-8') ?>"
                                         >
 
                                             <?= htmlspecialchars($cvFile) ?>
@@ -855,21 +857,18 @@ if (!$detail_candidate) {
                                 <input
                                     type="hidden"
                                     name="action"
-                                    value="update_status"
-                                >
+                                    value="update_status" />
 
                                 <input
                                     type="hidden"
                                     name="application_id"
-                                    value="<?= (int) $detail_candidate['id'] ?>"
-                                >
+                                    value="<?= (int) $detail_candidate['id'] ?>" />
 
                                 <input
                                     type="hidden"
                                     name="status"
                                     id="selectedStatusInput"
-                                    value=""
-                                >
+                                    value="" />
 
 
                                 <div class="status-field-group">
@@ -967,7 +966,7 @@ if (!$detail_candidate) {
 
                 </div>
 
-            </section>
+            </div>
 
 
         <?php else: ?>
@@ -1003,7 +1002,7 @@ if (!$detail_candidate) {
             <?php endif; ?>
 
 
-            <section class="applicants-wrapper-card">
+            <div class="applicants-wrapper-card">
 
                 <div class="card-top-header">
 
@@ -1149,7 +1148,7 @@ if (!$detail_candidate) {
                                     data-edu-sub="<?= htmlspecialchars($app['major']) ?>"
                                     data-skills="<?= htmlspecialchars($app['skills']) ?>"
                                     data-exp="<?= htmlspecialchars($app['experience']) ?>"
-                                    data-cv-url="<?= htmlspecialchars('../' . ltrim($app['cv_path'] ?? '', '/')) ?>"
+                                    data-cv-url="<?= htmlspecialchars('/CareerMap/' . ltrim($app['current_cv_path'] ?? '', '/'), ENT_QUOTES, 'UTF-8') ?>"
                                 >
                                     Lihat CV
                                 </button>
@@ -1198,11 +1197,11 @@ if (!$detail_candidate) {
 
                 <?php endif; ?>
 
-            </section>
+            </div>
 
         <?php endif; ?>
 
-    </main>
+    </div>
 
 
     <!-- ==================================
@@ -1246,7 +1245,7 @@ if (!$detail_candidate) {
                         href="#"
                         id="cvDownloadBtn"
                         class="btn-primary"
-                        download
+                        download="download"
                     >
                         Unduh CV
                     </a>
@@ -1265,137 +1264,12 @@ if (!$detail_candidate) {
             </div>
 
 
-            <div class="cv-sheet-bg">
-
-                <div class="cv-sheet-paper">
-
-                    <div class="cv-paper-header">
-
-                        <div
-                            class="candidate-avatar lg"
-                            id="cvPaperAvatar"
-                        >
-                            K
-                        </div>
-
-                        <div>
-
-                            <div
-                                class="cv-paper-name"
-                                id="cvPaperName"
-                            >
-                                Nama Kandidat
-                            </div>
-
-                            <div
-                                class="cv-paper-role"
-                                id="cvPaperRole"
-                            >
-                                Candidate
-                            </div>
-
-                            <div
-                                class="cv-paper-contact"
-                                id="cvPaperContact"
-                            >
-                                email@example.com
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="cv-block">
-
-                        <div class="cv-block-title">
-                            Profil Singkat
-                        </div>
-
-                        <div
-                            class="cv-block-text"
-                            id="cvPaperBio"
-                        ></div>
-
-                    </div>
-
-
-                    <div class="cv-two-cols">
-
-                        <div
-                            class="cv-block"
-                            style="margin-bottom:0;"
-                        >
-
-                            <div class="cv-block-title">
-                                Pendidikan
-                            </div>
-
-                            <div class="cv-block-text">
-
-                                <strong id="cvPaperEdu"></strong>
-
-                                <br>
-
-                                <span id="cvPaperEduSub"></span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div
-                            class="cv-block"
-                            style="margin-bottom:0;"
-                        >
-
-                            <div class="cv-block-title">
-                                Keahlian
-                            </div>
-
-                            <div
-                                class="cv-block-text"
-                                id="cvPaperSkills"
-                            ></div>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="cv-block">
-
-                        <div class="cv-block-title">
-                            Pengalaman &amp; Proyek
-                        </div>
-
-                        <div
-                            class="cv-block-text"
-                            id="cvPaperExp"
-                        ></div>
-
-                    </div>
-
-
-                    <div
-                        class="cv-block"
-                        style="margin-bottom:0;"
-                    >
-
-                        <div class="cv-block-title">
-                            Informasi Tambahan
-                        </div>
-
-                        <div class="cv-block-text">
-
-                            Portofolio dan dokumen pendukung dapat diminta melalui proses rekrutmen.
-
-                        </div>
-
-                    </div>
-
+            <div class="cv-sheet-bg" style="padding:0;height:min(75vh,850px);background:#e9edf3;">
+                <iframe id="cvPdfFrame" title="Pratinjau CV asli mahasiswa" src="about:blank"
+                    style="display:block;width:100%;height:100%;border:0;background:#fff;"></iframe>
+                <div id="cvPdfEmpty" style="display:none;padding:32px;text-align:center;color:#526174;">
+                    CV mahasiswa belum tersedia. Minta mahasiswa mengunggah CV melalui halaman Profil.
                 </div>
-
             </div>
 
         </div>
@@ -1407,211 +1281,7 @@ if (!$detail_candidate) {
          JAVASCRIPT
          ================================== -->
 
-    <script>
-
-        (function () {
-
-            const modal = document.getElementById('cvModalBackdrop');
-
-            const closeBtn = document.getElementById('cvCloseBtn');
-
-            const downloadBtn = document.getElementById('cvDownloadBtn');
-
-
-            // ==================================
-            // MODAL CV
-            // ==================================
-
-            document.querySelectorAll('[data-open-cv="1"]').forEach((btn) => {
-
-                btn.addEventListener('click', () => {
-
-                    const name = btn.dataset.name || 'Kandidat';
-
-                    const parts = name.trim().split(/\s+/);
-
-                    const initials =
-                        ((parts[0] && parts[0][0]) || 'K') +
-                        ((parts[1] && parts[1][0]) || '');
-
-
-                    document.getElementById('cvModalTitle').textContent =
-                        'CV — ' + name;
-
-                    document.getElementById('cvPaperAvatar').textContent =
-                        initials.toUpperCase();
-
-                    document.getElementById('cvPaperName').textContent =
-                        name;
-
-                    document.getElementById('cvPaperRole').textContent =
-                        btn.dataset.role || '';
-
-                    document.getElementById('cvPaperContact').textContent =
-                        btn.dataset.contact || '';
-
-                    document.getElementById('cvPaperBio').textContent =
-                        btn.dataset.bio || '';
-
-                    document.getElementById('cvPaperEdu').textContent =
-                        btn.dataset.edu || '';
-
-                    document.getElementById('cvPaperEduSub').textContent =
-                        btn.dataset.eduSub || '';
-
-                    document.getElementById('cvPaperSkills').textContent =
-                        btn.dataset.skills || '';
-
-                    document.getElementById('cvPaperExp').textContent =
-                        btn.dataset.exp || '';
-
-
-                    if (
-                        btn.dataset.cvUrl &&
-                        btn.dataset.cvUrl !== '../'
-                    ) {
-
-                        downloadBtn.setAttribute(
-                            'href',
-                            btn.dataset.cvUrl
-                        );
-
-                        downloadBtn.style.pointerEvents = 'auto';
-
-                        downloadBtn.style.opacity = '1';
-
-                    } else {
-
-                        downloadBtn.setAttribute('href', '#');
-
-                        downloadBtn.style.pointerEvents = 'none';
-
-                        downloadBtn.style.opacity = '0.6';
-
-                    }
-
-
-                    modal.classList.add('open');
-
-                    modal.setAttribute('aria-hidden', 'false');
-
-                });
-
-            });
-
-
-            // Tutup modal
-            function closeModal() {
-
-                modal.classList.remove('open');
-
-                modal.setAttribute('aria-hidden', 'true');
-
-            }
-
-
-            if (closeBtn) {
-
-                closeBtn.addEventListener(
-                    'click',
-                    closeModal
-                );
-
-            }
-
-
-            if (modal) {
-
-                modal.addEventListener('click', (e) => {
-
-                    if (e.target === modal) {
-                        closeModal();
-                    }
-
-                });
-
-            }
-
-
-            // ==================================
-            // DROPDOWN STATUS
-            // ==================================
-
-            const triggerBtn =
-                document.getElementById('statusTriggerBtn');
-
-            const dropdownMenu =
-                document.getElementById('statusDropdownMenu');
-
-            const triggerText =
-                document.getElementById('statusTriggerText');
-
-            const hiddenInput =
-                document.getElementById('selectedStatusInput');
-
-
-            if (triggerBtn && dropdownMenu && hiddenInput) {
-
-                triggerBtn.addEventListener('click', (e) => {
-
-                    e.stopPropagation();
-
-                    const isOpen =
-                        dropdownMenu.classList.toggle('open');
-
-                    triggerBtn.setAttribute(
-                        'aria-expanded',
-                        isOpen ? 'true' : 'false'
-                    );
-
-                });
-
-
-                document.querySelectorAll('.status-option-btn').forEach((opt) => {
-
-                    opt.addEventListener('click', () => {
-
-                        document.querySelectorAll('.status-option-btn')
-                            .forEach((o) => {
-                                o.classList.remove('selected');
-                            });
-
-                        opt.classList.add('selected');
-
-                        hiddenInput.value = opt.dataset.value;
-
-                        triggerText.textContent = opt.dataset.label;
-
-                        triggerText.classList.remove('placeholder-text');
-
-                        dropdownMenu.classList.remove('open');
-
-                        triggerBtn.setAttribute(
-                            'aria-expanded',
-                            'false'
-                        );
-
-                    });
-
-                });
-
-
-                document.addEventListener('click', () => {
-
-                    dropdownMenu.classList.remove('open');
-
-                    triggerBtn.setAttribute(
-                        'aria-expanded',
-                        'false'
-                    );
-
-                });
-
-            }
-
-        })();
-
-    </script>
+    <script type="text/javascript" src="../assets/js/applicants.js"></script>
 
 </body>
 </html>

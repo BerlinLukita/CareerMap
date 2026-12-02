@@ -1,49 +1,73 @@
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Tentang CareerMap - Portal Karier Mahasiswa UAJY</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
+
 </head>
+
 <body>
 
     <!-- NAVBAR -->
-    <header class="navbar">
+
+    <div class="navbar">
+
         <div class="navbar-container">
 
             <a href="index.php" class="logo">
-                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                 <span class="logo-text">
+
                     <strong>CareerMap</strong>
+
                     <small>UNIVERSITAS ATMA JAYA YOGYAKARTA</small>
+
                 </span>
+
             </a>
 
-            <nav class="nav-menu">
+            <div class="nav-menu">
+
                 <a href="index.php">Beranda</a>
+
                 <a href="lowongan.php">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php" class="active">Tentang</a>
-            </nav>
+
+            </div>
 
             <div class="nav-auth">
+
                 <a href="auth/login.php" class="btn-login">Masuk</a>
+
                 <a href="auth/register.php" class="btn-register">Daftar</a>
+
             </div>
 
         </div>
-    </header>
+
+    </div>
 
 
-    <main class="about-page">
+    <div class="about-page">
 
         <!-- HERO TENTANG -->
-        <section class="about-hero">
+
+        <div class="about-hero">
 
             <div class="about-hero-container">
 
@@ -52,7 +76,7 @@
                 </span>
 
                 <h1>
-                    Menghubungkan Mahasiswa<br>
+                    Menghubungkan Mahasiswa<br />
                     dengan Peluang Karier.
                 </h1>
 
@@ -64,16 +88,17 @@
                 </p>
 
                 <a href="lowongan.php" class="about-hero-button">
-                    Jelajahi Lowongan →
+                    Jelajahi Lowongan &#8594;
                 </a>
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- PENGENALAN CAREERMAP -->
-        <section class="about-introduction">
+
+        <div class="about-introduction">
 
             <div class="about-section-container">
 
@@ -120,20 +145,25 @@
                     </p>
 
                     <div class="about-visual-decoration">
+
                         <span>CAREER</span>
+
                         <span>OPPORTUNITY</span>
+
                         <span>FUTURE</span>
+
                     </div>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- VISI DAN MISI -->
-        <section class="about-vision-mission">
+
+        <div class="about-vision-mission">
 
             <div class="about-section-container">
 
@@ -178,6 +208,7 @@
                         <h3>Misi</h3>
 
                         <ul>
+
                             <li>
                                 Menyediakan informasi lowongan magang
                                 dan pekerjaan bagi mahasiswa.
@@ -197,6 +228,7 @@
                                 Membantu mahasiswa memantau proses
                                 lamaran secara terstruktur.
                             </li>
+
                         </ul>
 
                     </div>
@@ -205,11 +237,12 @@
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- FITUR CAREERMAP -->
-        <section class="about-features">
+
+        <div class="about-features">
 
             <div class="about-section-container">
 
@@ -318,17 +351,19 @@
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- MANFAAT CAREERMAP -->
-        <section class="about-benefits">
+
+        <div class="about-benefits">
 
             <div class="about-section-container">
 
                 <div class="about-benefits-content">
 
                     <div>
+
                         <span class="section-label">
                             UNTUK MAHASISWA UAJY
                         </span>
@@ -343,29 +378,53 @@
                             pencarian peluang profesional dalam
                             satu platform.
                         </p>
+
                     </div>
 
 
                     <div class="about-benefits-list">
 
                         <div class="about-benefit-item">
+
                             <span>✓</span>
-                            <p>Akses informasi lowongan dalam satu platform.</p>
+
+                            <p>
+                                Akses informasi lowongan dalam satu platform.
+                            </p>
+
                         </div>
 
-                        <div class="about-benefit-item">
-                            <span>✓</span>
-                            <p>Temukan perusahaan sesuai minat dan bidang.</p>
-                        </div>
 
                         <div class="about-benefit-item">
+
                             <span>✓</span>
-                            <p>Kelola dokumen dan proses pengiriman lamaran.</p>
+
+                            <p>
+                                Temukan perusahaan sesuai minat dan bidang.
+                            </p>
+
                         </div>
 
+
                         <div class="about-benefit-item">
+
                             <span>✓</span>
-                            <p>Pantau perkembangan proses rekrutmen.</p>
+
+                            <p>
+                                Kelola dokumen dan proses pengiriman lamaran.
+                            </p>
+
+                        </div>
+
+
+                        <div class="about-benefit-item">
+
+                            <span>✓</span>
+
+                            <p>
+                                Pantau perkembangan proses rekrutmen.
+                            </p>
+
                         </div>
 
                     </div>
@@ -374,11 +433,12 @@
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- CALL TO ACTION -->
-        <section class="about-cta">
+
+        <div class="about-cta">
 
             <div class="about-cta-container">
 
@@ -390,30 +450,36 @@
                 </p>
 
                 <a href="lowongan.php">
-                    Cari Lowongan Sekarang →
+                    Cari Lowongan Sekarang &#8594;
                 </a>
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+
+    <div class="site-footer">
 
         <div class="footer-container">
 
             <div class="footer-brand">
 
                 <div class="footer-logo">
-                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                     <div>
+
                         <h3>CareerMap</h3>
+
                         <span>UNIVERSITAS ATMA JAYA YOGYAKARTA</span>
+
                     </div>
+
                 </div>
 
                 <p>
@@ -426,18 +492,28 @@
 
 
             <div class="footer-links">
+
                 <h4>Navigasi</h4>
+
                 <a href="index.php">Beranda</a>
+
                 <a href="lowongan.php">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php">Tentang CareerMap</a>
+
             </div>
 
 
             <div class="footer-links">
+
                 <h4>Akun</h4>
+
                 <a href="auth/login.php">Masuk</a>
+
                 <a href="auth/register.php">Daftar Akun</a>
+
             </div>
 
         </div>
@@ -454,7 +530,8 @@
 
         </div>
 
-    </footer>
+    </div>
 
 </body>
+
 </html>

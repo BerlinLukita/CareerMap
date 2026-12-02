@@ -50,6 +50,19 @@ $is_form_mode = (
 
 $edit_job = null;
 
+// Kategori aktif yang dikelola Admin.
+$categories = [];
+try {
+    $categoryStmt = $pdo->query("
+        SELECT id, category_name
+        FROM job_categories
+        ORDER BY category_name ASC
+    ");
+    $categories = $categoryStmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (Throwable $e) {
+    $error = 'Gagal memuat kategori lowongan.';
+}
+
 
 // ========================================
 // AMBIL DATA LOWONGAN UNTUK EDIT
@@ -101,6 +114,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $job_type = trim($_POST['job_type'] ?? '');
 
+    $category_id = isset($_POST['category_id']) && is_numeric($_POST['category_id'])
+        ? (int) $_POST['category_id']
+        : 0;
+
     $location = trim($_POST['location'] ?? '');
 
     $deadline = trim($_POST['deadline'] ?? '');
@@ -111,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
     // Validasi tipe pekerjaan
-    $allowed_types = ['Magang', 'Full-time'];
+    $allowed_types = ['Magang', 'Full-time', 'Part-time'];
 
     if (!in_array($job_type, $allowed_types, true)) {
         $job_type = 'Magang';
@@ -143,8 +160,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
 
+    // Pastikan kategori dipilih dan masih tersedia.
+    $validCategory = false;
+    foreach ($categories as $category) {
+        if ((int) $category['id'] === $category_id) {
+            $validCategory = true;
+            break;
+        }
+    }
+
     // Validasi input
-    if ($title === '' || $location === '' || $desc_qual === '') {
+    if (!$validCategory) {
+        $error = 'Silakan pilih kategori lowongan yang tersedia.';
+        $is_form_mode = true;
+
+    } elseif ($title === '' || $location === '' || $desc_qual === '') {
 
         $error = 'Judul lowongan, lokasi, dan deskripsi & kualifikasi wajib diisi.';
 
@@ -153,25 +183,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($error === '') {
 
         try {
-
-            // Ambil kategori pertama yang tersedia
-            $catStmt = $pdo->query("
-                SELECT id
-                FROM job_categories
-                ORDER BY id ASC
-                LIMIT 1
-            ");
-
-            $catRow = $catStmt->fetch(PDO::FETCH_ASSOC);
-
-            if (!$catRow) {
-                throw new Exception(
-                    'Kategori lowongan belum tersedia. Hubungi administrator.'
-                );
-            }
-
-            $category_id = (int) $catRow['id'];
-
 
             // ========================================
             // UPDATE LOWONGAN
@@ -182,6 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = $pdo->prepare("
                     UPDATE job_vacancies
                     SET
+                        category_id = :category_id,
                         title = :title,
                         department = :department,
                         job_type = :job_type,
@@ -194,6 +206,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ");
 
                 $stmt->execute([
+
+                    ':category_id' => $category_id,
 
                     ':title' => $title,
 
@@ -379,17 +393,18 @@ if (!empty($edit_job['deadline'])) {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
 
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
-    >
+     />
 
     <title>
         <?= $is_form_mode
@@ -401,12 +416,12 @@ if (!empty($edit_job['deadline'])) {
     <link
         rel="stylesheet"
         href="../assets/css/kelola-lowongan.css?v=2"
-    >
+     />
 
     <link
         rel="stylesheet"
         href="../assets/css/company-sidebar.css?v=1"
-    >
+     />
 
 </head>
 
@@ -419,7 +434,7 @@ if (!empty($edit_job['deadline'])) {
 
     <!-- KONTEN UTAMA -->
 
-    <main class="main-content">
+    <div class="main-content">
 
         <?php if ($is_form_mode): ?>
 
@@ -452,7 +467,7 @@ if (!empty($edit_job['deadline'])) {
             <?php endif; ?>
 
 
-            <section class="form-card">
+            <div class="form-card">
 
                 <h2 class="section-title">
                     Informasi Lowongan
@@ -501,9 +516,47 @@ if (!empty($edit_job['deadline'])) {
                                     $_POST['title']
                                     ?? ($edit_job['title'] ?? '')
                                 ) ?>"
-                                required
+                                required="required"
                             >
 
+                        </div>
+
+
+                        <!-- Kategori Lowongan -->
+
+                        <div class="form-group">
+                            <label for="category_id" class="form-label">
+                                Kategori Lowongan
+                            </label>
+
+                            <?php
+                            $selectedCategory = isset($_POST['category_id'])
+                                ? (int) $_POST['category_id']
+                                : (int) ($edit_job['category_id'] ?? 0);
+                            ?>
+
+                            <select
+                                id="category_id"
+                                name="category_id"
+                                class="form-control"
+                                required="required"
+                            >
+                                <option value="">Pilih kategori lowongan</option>
+                                <?php foreach ($categories as $category): ?>
+                                    <option
+                                        value="<?= (int) $category['id'] ?>"
+                                        <?= $selectedCategory === (int) $category['id'] ? 'selected' : '' ?>
+                                    >
+                                        <?= htmlspecialchars($category['category_name'], ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+
+                            <?php if (empty($categories)): ?>
+                                <small class="form-hint">
+                                    Belum ada kategori. Hubungi administrator untuk menambahkan kategori.
+                                </small>
+                            <?php endif; ?>
                         </div>
 
 
@@ -555,12 +608,12 @@ if (!empty($edit_job['deadline'])) {
                                 id="job_type"
                                 name="job_type"
                                 class="form-control"
-                                required
+                                required="required"
                             >
 
                                 <option
                                     value=""
-                                    disabled
+                                    disabled="disabled"
                                     <?= $selectedType === ''
                                         ? 'selected'
                                         : ''
@@ -589,6 +642,16 @@ if (!empty($edit_job['deadline'])) {
                                     Full-time
                                 </option>
 
+                                <option
+                                    value="Part-time"
+                                    <?= $selectedType === 'Part-time'
+                                        ? 'selected'
+                                        : ''
+                                    ?>
+                                >
+                                    Part-time
+                                </option>
+
                             </select>
 
                         </div>
@@ -615,7 +678,7 @@ if (!empty($edit_job['deadline'])) {
                                     $_POST['location']
                                     ?? ($edit_job['location'] ?? '')
                                 ) ?>"
-                                required
+                                required="required"
                             >
 
                         </div>
@@ -663,7 +726,7 @@ if (!empty($edit_job['deadline'])) {
                                 name="description_qualifications"
                                 class="form-control"
                                 placeholder="Jelaskan tanggung jawab, persyaratan, dan benefit..."
-                                required
+                                required="required"
                             ><?= htmlspecialchars(
                                 $_POST['description_qualifications']
                                 ?? ($edit_job['description'] ?? '')
@@ -699,7 +762,7 @@ if (!empty($edit_job['deadline'])) {
 
                 </form>
 
-            </section>
+            </div>
 
 
         <?php else: ?>
@@ -752,7 +815,7 @@ if (!empty($edit_job['deadline'])) {
             <?php endif; ?>
 
 
-            <section class="jobs-card">
+            <div class="jobs-card">
 
                 <h2 class="jobs-card-title">
                     Lowongan Saya
@@ -863,12 +926,12 @@ if (!empty($edit_job['deadline'])) {
 
                 <?php endif; ?>
 
-            </section>
+            </div>
 
 
         <?php endif; ?>
 
-    </main>
+    </div>
 
 </body>
 </html>

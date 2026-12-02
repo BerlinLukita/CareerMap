@@ -62,15 +62,16 @@ $daftar_perusahaan = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Dashboard Admin - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 <body>
 
@@ -81,18 +82,18 @@ $daftar_perusahaan = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
-        <header class="page-header">
+        <div class="page-header">
             <div>
                 <h1>Dashboard Admin</h1>
                 <p>Kelola dan pantau aktivitas platform CareerMap UAJY.</p>
             </div>
-        </header>
+        </div>
 
 
         <!-- STATISTIK -->
-        <section class="stats-grid">
+        <div class="stats-grid">
 
             <div class="stat-card">
                 <div class="stat-icon blue">♙</div>
@@ -126,11 +127,11 @@ $daftar_perusahaan = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
             </div>
 
-        </section>
+        </div>
 
 
         <!-- AKTIVITAS ADMIN -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <div>
@@ -187,11 +188,11 @@ $daftar_perusahaan = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- PERUSAHAAN MENUNGGU VERIFIKASI -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <div>
@@ -257,9 +258,9 @@ $daftar_perusahaan = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             <?php endif; ?>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 

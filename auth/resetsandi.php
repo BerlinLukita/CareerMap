@@ -16,10 +16,8 @@ if (
     empty($_SESSION["reset_expires"]) ||
     empty($_SESSION["reset_csrf"])
 ) {
-
     header("Location: lupasandi.php");
     exit;
-
 }
 
 // =====================================
@@ -36,9 +34,7 @@ if (time() > $_SESSION["reset_expires"]) {
 
     header("Location: lupasandi.php");
     exit;
-
 }
-
 
 // =====================================
 // PROSES PASSWORD BARU
@@ -47,7 +43,6 @@ if (time() > $_SESSION["reset_expires"]) {
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $new_password = $_POST["new_password"] ?? "";
-
     $csrf_token = $_POST["csrf_token"] ?? "";
 
     // =================================
@@ -55,6 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // =================================
 
     if (
+        !is_string($csrf_token) ||
         !hash_equals(
             $_SESSION["reset_csrf"],
             $csrf_token
@@ -140,27 +136,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $error = "Terjadi kesalahan saat memperbarui kata sandi.";
 
             }
-
         }
-
     }
-
 }
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Buat Kata Sandi Baru - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/resetsandi.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/resetsandi.css"
+    />
 
 </head>
 
@@ -175,14 +174,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <img
                 src="../assets/images/logo-uajy.jpg"
                 alt="Logo UAJY"
-            >
+            />
 
             <span>CareerMap</span>
 
         </a>
 
     </header>
-
 
     <!-- KONTEN -->
 
@@ -199,8 +197,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="icon-badge success-icon">
 
                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
                         fill="none"
+                        stroke="currentColor"
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
@@ -220,9 +220,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </p>
 
                 <a href="login.php" class="btn-primary login-link">
-
                     Kembali ke Login
-
                 </a>
 
             <?php else: ?>
@@ -232,18 +230,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <div class="icon-badge">
 
                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
                         fill="none"
+                        stroke="currentColor"
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
                     >
-                        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                        <rect
+                            x="3"
+                            y="11"
+                            width="18"
+                            height="11"
+                            rx="2"
+                        ></rect>
+
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
 
                 </div>
-
 
                 <h1 class="auth-title">
                     Buat Kata Sandi Baru
@@ -253,7 +259,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     Buat kata sandi baru untuk akun CareerMap Anda.
                     Pastikan memenuhi seluruh kriteria keamanan.
                 </p>
-
 
                 <!-- PESAN ERROR -->
 
@@ -273,10 +278,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <?php endif; ?>
 
-
                 <!-- FORM PASSWORD -->
 
-                <form method="POST" action="" class="auth-form">
+                <form
+                    method="post"
+                    action=""
+                    class="auth-form"
+                >
 
                     <input
                         type="hidden"
@@ -288,7 +296,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 "UTF-8"
                             );
                         ?>"
-                    >
+                    />
 
                     <div class="form-group">
 
@@ -304,11 +312,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             placeholder="Masukkan kata sandi baru"
                             autocomplete="new-password"
                             minlength="8"
-                            required
-                        >
+                            required="required"
+                        />
 
                     </div>
-
 
                     <!-- KRITERIA PASSWORD -->
 
@@ -322,15 +329,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                     </ul>
 
-
                     <button type="submit" class="btn-primary">
-
                         Simpan Kata Sandi
-
                     </button>
 
                 </form>
-
 
                 <div class="back-link-wrapper">
 

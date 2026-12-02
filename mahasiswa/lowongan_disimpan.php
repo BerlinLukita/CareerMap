@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -41,7 +42,7 @@ if (empty($_SESSION["csrf_saved_jobs"])) {
 $csrfToken = $_SESSION["csrf_saved_jobs"];
 
 // ==========================================
-// 4. PROSES HAPUS LOWONGAN DARI SIMPANAN
+// 4. PROSES HAPUS LOWONGAN
 // ==========================================
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -57,11 +58,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             !is_string($postedToken) ||
             !hash_equals($csrfToken, $postedToken)
         ) {
-            $_SESSION["saved_job_error"] = "Sesi tidak valid. Silakan coba kembali.";
+            $_SESSION["saved_job_error"] =
+                "Sesi tidak valid. Silakan coba kembali.";
 
         } elseif (!$savedId || $savedId <= 0) {
 
-            $_SESSION["saved_job_error"] = "Data lowongan tidak valid.";
+            $_SESSION["saved_job_error"] =
+                "Data lowongan tidak valid.";
 
         } else {
 
@@ -88,7 +91,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             } catch (PDOException $e) {
 
-                error_log("Gagal menghapus lowongan tersimpan: " . $e->getMessage());
+                error_log(
+                    "Gagal menghapus lowongan tersimpan: " .
+                    $e->getMessage()
+                );
 
                 $_SESSION["saved_job_error"] =
                     "Terjadi kesalahan saat menghapus lowongan.";
@@ -101,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 // ==========================================
-// 5. AMBIL PESAN NOTIFIKASI
+// 5. AMBIL NOTIFIKASI
 // ==========================================
 
 $successMessage = $_SESSION["saved_job_success"] ?? "";
@@ -113,7 +119,7 @@ unset(
 );
 
 // ==========================================
-// 6. AMBIL DATA LOWONGAN YANG DISIMPAN
+// 6. AMBIL DATA LOWONGAN TERSIMPAN
 // ==========================================
 
 try {
@@ -146,7 +152,10 @@ try {
 
 } catch (PDOException $e) {
 
-    error_log("Gagal mengambil lowongan tersimpan: " . $e->getMessage());
+    error_log(
+        "Gagal mengambil lowongan tersimpan: " .
+        $e->getMessage()
+    );
 
     $savedJobs = [];
     $errorMessage = "Data lowongan tersimpan gagal dimuat.";
@@ -154,94 +163,42 @@ try {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Lowongan Disimpan | CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/lowongan-disimpan.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/lowongan-disimpan.css" />
 
 </head>
 
 <body>
 
-<div class="dashboard-layout">
+<div class="layout dashboard-layout">
 
-    <!-- ==================================
-         SIDEBAR
-    =================================== -->
+    <!-- SIDEBAR -->
 
-    <aside class="sidebar">
+    <?php
+    $activePage = "lowongan_disimpan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
-        <div class="sidebar-logo">
-
-            <img
-                src="../assets/images/logo-uajy.jpg"
-                alt="Logo CareerMap"
-            >
-
-            <span>CareerMap</span>
-
-        </div>
-
-        <div class="sidebar-label">
-            MAHASISWA
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="dashboard.php" class="menu-item">
-                Dashboard
-            </a>
-
-            <a href="cari_lowongan.php" class="menu-item">
-                Cari Lowongan
-            </a>
-
-            <a href="lamaran_saya.php" class="menu-item">
-                Lamaran Saya
-            </a>
-
-            <a href="lowongan_disimpan.php" class="menu-item active">
-                Lowongan Disimpan
-            </a>
-
-            <a href="profile.php" class="menu-item">
-                Profil Saya
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-           <a href="index.php" class="menu-item">
-    Bantuan & Pusat Dukungan
-</a>
-
-            <a href="../auth/logout.php" class="logout-link">
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
-
-
-    <!-- ==================================
-         MAIN CONTENT
-    =================================== -->
+    <!-- MAIN CONTENT -->
 
     <main class="main-content">
 
         <!-- HEADER -->
 
-        <header class="page-header">
+        <div class="page-header">
 
             <h1>Lowongan Disimpan</h1>
 
@@ -249,8 +206,7 @@ try {
                 Kumpulan peluang yang ingin kamu tinjau kembali.
             </p>
 
-        </header>
-
+        </div>
 
         <!-- NOTIFIKASI -->
 
@@ -262,7 +218,6 @@ try {
 
         <?php endif; ?>
 
-
         <?php if ($errorMessage !== ""): ?>
 
             <div class="alert alert-error">
@@ -271,16 +226,17 @@ try {
 
         <?php endif; ?>
 
-
-        <!-- ==================================
-             DAFTAR LOWONGAN
-        =================================== -->
+        <!-- DAFTAR LOWONGAN -->
 
         <?php if (!empty($savedJobs)): ?>
 
             <section class="saved-jobs-grid">
 
                 <?php foreach ($savedJobs as $job): ?>
+
+                    <?php
+                    $company = $job["company_name"] ?: "Perusahaan";
+                    ?>
 
                     <article class="saved-job-card">
 
@@ -289,8 +245,11 @@ try {
                             <div class="company-initial">
 
                                 <?php
-                                $company = $job["company_name"] ?: "Perusahaan";
-                                echo e(mb_strtoupper(mb_substr($company, 0, 1)));
+                                echo e(
+                                    mb_strtoupper(
+                                        mb_substr($company, 0, 1)
+                                    )
+                                );
                                 ?>
 
                             </div>
@@ -303,7 +262,7 @@ try {
 
                                 <p>
                                     <?php echo e($company); ?>
-                                    •
+                                    &#8226;
                                     <?php echo e($job["location"]); ?>
                                 </p>
 
@@ -314,19 +273,13 @@ try {
                             <button
                                 type="button"
                                 class="delete-button"
+                                data-saved-id="<?php echo (int)$job["saved_id"]; ?>"
                                 aria-label="Hapus dari simpanan"
                                 title="Hapus dari simpanan"
-                                onclick="openDeleteModal(
-                                    <?php echo (int)$job['saved_id']; ?>,
-                                    <?php echo htmlspecialchars(
-                                        json_encode($job['title']),
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    ); ?>
-                                )"
                             >
 
                                 <svg
+                                    xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
                                     width="20"
                                     height="20"
@@ -335,7 +288,6 @@ try {
                                     stroke-width="1.8"
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
-                                    aria-hidden="true"
                                 >
                                     <path d="M3 6h18"></path>
                                     <path d="M8 6V4h8v2"></path>
@@ -348,7 +300,6 @@ try {
 
                         </div>
 
-
                         <div class="job-card-bottom">
 
                             <span class="saved-badge">
@@ -356,7 +307,7 @@ try {
                             </span>
 
                             <a
-                                href="detail_lowongan.php?id=<?php echo (int)$job['job_id']; ?>"
+                                href="detail_lowongan.php?id=<?php echo (int)$job["job_id"]; ?>"
                                 class="detail-button"
                             >
                                 Lihat Detail
@@ -372,13 +323,14 @@ try {
 
         <?php else: ?>
 
-            <!-- JIKA BELUM ADA LOWONGAN DISIMPAN -->
+            <!-- EMPTY STATE -->
 
             <section class="empty-state">
 
                 <div class="empty-icon">
 
                     <svg
+                        xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
                         width="38"
                         height="38"
@@ -412,10 +364,7 @@ try {
 
 </div>
 
-
-<!-- ======================================
-     MODAL KONFIRMASI HAPUS
-======================================= -->
+<!-- MODAL KONFIRMASI HAPUS -->
 
 <div class="modal-overlay" id="deleteModal">
 
@@ -424,6 +373,7 @@ try {
         <div class="modal-icon">
 
             <svg
+                xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 width="29"
                 height="29"
@@ -454,33 +404,36 @@ try {
             <button
                 type="button"
                 class="cancel-button"
-                onclick="closeDeleteModal()"
+                id="cancelDeleteButton"
             >
                 Batal
             </button>
 
-            <form method="POST" action="lowongan_disimpan.php">
+            <form method="post" action="lowongan_disimpan.php">
 
                 <input
                     type="hidden"
                     name="action"
                     value="delete_saved_job"
-                >
+                />
 
                 <input
                     type="hidden"
                     name="saved_id"
                     id="deleteSavedId"
                     value=""
-                >
+                />
 
                 <input
                     type="hidden"
                     name="csrf_token"
                     value="<?php echo e($csrfToken); ?>"
-                >
+                />
 
-                <button type="submit" class="confirm-delete-button">
+                <button
+                    type="submit"
+                    class="confirm-delete-button"
+                >
                     Ya, Hapus
                 </button>
 
@@ -492,48 +445,9 @@ try {
 
 </div>
 
+<!-- JAVASCRIPT -->
 
-<!-- ======================================
-     JAVASCRIPT MODAL
-======================================= -->
-
-<script>
-
-function openDeleteModal(savedId, jobTitle) {
-
-    document.getElementById("deleteSavedId").value = savedId;
-
-    document.getElementById("deleteModal").classList.add("show");
-
-    document.body.classList.add("modal-open");
-}
-
-function closeDeleteModal() {
-
-    document.getElementById("deleteModal").classList.remove("show");
-
-    document.body.classList.remove("modal-open");
-}
-
-// Tutup modal jika klik bagian luar
-document.getElementById("deleteModal").addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        closeDeleteModal();
-    }
-
-});
-
-// Tutup modal dengan tombol Escape
-document.addEventListener("keydown", function(event) {
-
-    if (event.key === "Escape") {
-        closeDeleteModal();
-    }
-
-});
-
-</script>
+<script type="text/javascript" src="../assets/js/lowongan-disimpan.js"></script>
 
 </body>
 </html>

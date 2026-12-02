@@ -6,9 +6,6 @@ session_start();
 // 1. CEK LOGIN MAHASISWA
 // ==========================================
 
-// Pastikan pengguna sudah login dan memiliki hak akses mahasiswa.
-// Beberapa bagian aplikasi mungkin menyimpan role sebagai "student"
-// atau "mahasiswa", sehingga keduanya diterima di halaman ini.
 $loggedInUserId = $_SESSION["user_id"] ?? null;
 $userRole = strtolower(trim((string) ($_SESSION["role"] ?? "")));
 
@@ -19,10 +16,11 @@ if (empty($loggedInUserId) || !in_array($userRole, $allowedStudentRoles, true)) 
     exit;
 }
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 $userId = (int) $loggedInUserId;
 $userName = $_SESSION["name"] ?? "Mahasiswa";
+
 $initial = function_exists("mb_substr")
     ? strtoupper(mb_substr($userName, 0, 1, "UTF-8"))
     : strtoupper(substr($userName, 0, 1));
@@ -226,117 +224,91 @@ $currentPage = "bantuan";
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Bantuan & Pusat Dukungan | CareerMap</title>
+    <title>Bantuan &amp; Pusat Dukungan | CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/bantuan_mahasiswa.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
+
+    <link rel="stylesheet" type="text/css" href="../assets/css/bantuan_mahasiswa.css" />
+
+    <style type="text/css">
+        .faq-answer {
+            display: none;
+        }
+
+        .faq-item.faq-open .faq-answer {
+            display: block;
+        }
+
+        .faq-item.faq-open .faq-arrow {
+            transform: rotate(90deg);
+        }
+
+        .faq-question-toggle {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .faq-item.faq-open {
+            border-color: #2196F3;
+        }
+    </style>
 
 </head>
 
 <body>
 
-<div class="dashboard-layout">
+<div class="layout dashboard-layout">
 
-    <!-- ==================================
-         SIDEBAR
-    =================================== -->
+    <!-- SIDEBAR -->
 
-    <aside class="sidebar">
-
-        <div class="sidebar-logo">
-
-            <img
-                src="../assets/images/logo-uajy.jpg"
-                alt="Logo CareerMap"
-            >
-
-            <span>CareerMap</span>
-
-        </div>
-
-        <div class="sidebar-label">
-            MAHASISWA
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="dashboard.php" class="menu-item">
-                Dashboard
-            </a>
-
-            <a href="cari_lowongan.php" class="menu-item">
-                Cari Lowongan
-            </a>
-
-            <a href="lamaran_saya.php" class="menu-item">
-                Lamaran Saya
-            </a>
-
-            <a href="lowongan_disimpan.php" class="menu-item">
-                Lowongan Disimpan
-            </a>
-
-            <a href="profile.php" class="menu-item">
-                Profil Saya
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="index.php" class="menu-item active">
-                Bantuan & Pusat Dukungan
-            </a>
-
-            <a href="../auth/logout.php" class="menu-item logout">
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
+    <?php
+    $activePage = "bantuan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
 
-    <!-- ==================================
-         MAIN CONTENT
-    =================================== -->
+    <!-- MAIN CONTENT -->
 
-    <main class="main-content">
+    <div class="main-content">
 
-        <header class="page-header">
+        <div class="page-header">
 
-            <h1>Bantuan & Pusat Dukungan</h1>
+            <h1>Bantuan &amp; Pusat Dukungan</h1>
 
             <p>
                 Temukan panduan penggunaan CareerMap dan bantuan saat mengalami kendala.
             </p>
 
-        </header>
+        </div>
 
 
-        <section class="help-container">
+        <div class="help-container">
 
             <div class="help-inner">
 
 
                 <?php if ($isCategoryPage): ?>
 
-                    <!-- ==================================
-                         HALAMAN DETAIL KATEGORI
-                    =================================== -->
+                    <!-- HALAMAN DETAIL KATEGORI -->
 
                     <div class="breadcrumb">
 
                         <a href="index.php">
-                            Bantuan & Pusat Dukungan
+                            Bantuan &amp; Pusat Dukungan
                         </a>
 
                     </div>
@@ -359,25 +331,28 @@ $currentPage = "bantuan";
 
                         <?php foreach ($selectedCategory["faqs"] as $index => $faq): ?>
 
-                            <details class="faq-item">
+                            <div class="faq-item">
 
-                                <summary>
+                                <button
+                                    type="button"
+                                    class="faq-question-toggle"
+                                    aria-expanded="false"
+                                    onclick="toggleFaq(this)"
+                                >
 
-                                    <div class="faq-question">
-
+                                    <span class="faq-question">
                                         <?php echo e($faq["question"]); ?>
-
-                                    </div>
+                                    </span>
 
                                     <span class="faq-arrow">›</span>
 
-                                </summary>
+                                </button>
 
                                 <div class="faq-answer">
                                     <?php echo e($faq["answer"]); ?>
                                 </div>
 
-                            </details>
+                            </div>
 
                         <?php endforeach; ?>
 
@@ -410,7 +385,7 @@ $currentPage = "bantuan";
 
                         </div>
 
-                        <a href="hubungi.php" class="contact-button">
+                        <a href="form_bantuan.php" class="contact-button">
                             Hubungi Kami
                         </a>
 
@@ -419,9 +394,7 @@ $currentPage = "bantuan";
 
                 <?php elseif ($keyword !== ""): ?>
 
-                    <!-- ==================================
-                         HASIL PENCARIAN
-                    =================================== -->
+                    <!-- HASIL PENCARIAN -->
 
                     <div class="search-result-heading">
 
@@ -435,14 +408,14 @@ $currentPage = "bantuan";
                     </div>
 
 
-                    <form action="index.php" method="GET" class="help-search">
+                    <form action="index.php" method="get" class="help-search">
 
                         <input
                             type="text"
                             name="q"
                             value="<?php echo e($keyword); ?>"
                             placeholder="Cari topik bantuan..."
-                        >
+                        />
 
                         <button type="submit">
                             Cari
@@ -457,11 +430,16 @@ $currentPage = "bantuan";
 
                             <?php foreach ($searchResults as $result): ?>
 
-                                <details class="faq-item">
+                                <div class="faq-item">
 
-                                    <summary>
+                                    <button
+                                        type="button"
+                                        class="faq-question-toggle"
+                                        aria-expanded="false"
+                                        onclick="toggleFaq(this)"
+                                    >
 
-                                        <div class="faq-question">
+                                        <span class="faq-question">
 
                                             <?php echo e($result["question"]); ?>
 
@@ -469,11 +447,11 @@ $currentPage = "bantuan";
                                                 <?php echo e($result["category_title"]); ?>
                                             </span>
 
-                                        </div>
+                                        </span>
 
                                         <span class="faq-arrow">›</span>
 
-                                    </summary>
+                                    </button>
 
                                     <div class="faq-answer">
 
@@ -491,7 +469,7 @@ $currentPage = "bantuan";
 
                                     </div>
 
-                                </details>
+                                </div>
 
                             <?php endforeach; ?>
 
@@ -507,7 +485,7 @@ $currentPage = "bantuan";
                                 Coba gunakan kata kunci yang berbeda atau hubungi tim dukungan.
                             </p>
 
-                            <a href="hubungi.php" class="contact-button">
+                            <a href="form_bantuan.php" class="contact-button">
                                 Hubungi Kami
                             </a>
 
@@ -528,7 +506,7 @@ $currentPage = "bantuan";
 
                         </div>
 
-                        <a href="hubungi.php" class="contact-button">
+                        <a href="form_bantuan.php" class="contact-button">
                             Hubungi Kami
                         </a>
 
@@ -537,9 +515,7 @@ $currentPage = "bantuan";
 
                 <?php else: ?>
 
-                    <!-- ==================================
-                         HALAMAN UTAMA BANTUAN
-                    =================================== -->
+                    <!-- HALAMAN UTAMA BANTUAN -->
 
                     <div class="help-home">
 
@@ -556,14 +532,14 @@ $currentPage = "bantuan";
 
                         <!-- FORM PENCARIAN -->
 
-                        <form action="index.php" method="GET" class="help-search">
+                        <form action="index.php" method="get" class="help-search">
 
                             <input
                                 type="text"
                                 name="q"
                                 placeholder="Cari topik bantuan, misalnya akun, lamaran, atau lowongan..."
-                                required
-                            >
+                                required="required"
+                            />
 
                             <button type="submit">
                                 Cari
@@ -623,7 +599,7 @@ $currentPage = "bantuan";
 
                             </div>
 
-                            <a href="hubungi.php" class="contact-button">
+                            <a href="form_bantuan.php" class="contact-button">
                                 Hubungi Kami
                             </a>
 
@@ -635,11 +611,37 @@ $currentPage = "bantuan";
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+function toggleFaq(button) {
+
+    var faqItem = button.parentNode;
+    var isOpen = faqItem.className.indexOf("faq-open") !== -1;
+
+    if (isOpen) {
+
+        faqItem.className = faqItem.className.replace(" faq-open", "");
+        button.setAttribute("aria-expanded", "false");
+
+    } else {
+
+        faqItem.className += " faq-open";
+        button.setAttribute("aria-expanded", "true");
+
+    }
+
+}
+
+//]]>
+</script>
 
 </body>
 </html>

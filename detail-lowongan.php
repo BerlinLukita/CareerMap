@@ -1,6 +1,6 @@
 
 <?php
-require_once "config/database.php";
+require_once __DIR__ . "/config/database.php";
 
 session_start();
 
@@ -81,11 +81,20 @@ $apply_url = $is_student
     : "auth/login.php";
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      lang="id"
+      xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Type"
+          content="text/html; charset=UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
 
     <title>
         <?php
@@ -95,45 +104,71 @@ $apply_url = $is_student
         ?>
     </title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="assets/css/style.css"
+    />
+
 </head>
+
 <body>
 
     <!-- NAVBAR -->
-    <header class="navbar">
+
+    <div class="navbar">
+
         <div class="navbar-container">
 
             <a href="index.php" class="logo">
-                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                <img
+                    src="assets/images/logo-uajy.jpg"
+                    alt="Logo UAJY"
+                />
 
                 <span class="logo-text">
+
                     <strong>CareerMap</strong>
+
                     <small>UNIVERSITAS ATMA JAYA YOGYAKARTA</small>
+
                 </span>
+
             </a>
 
-            <nav class="nav-menu">
+            <div class="nav-menu">
+
                 <a href="index.php">Beranda</a>
+
                 <a href="lowongan.php" class="active">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php">Tentang</a>
-            </nav>
+
+            </div>
 
             <div class="nav-auth">
+
                 <a href="auth/login.php" class="btn-login">Masuk</a>
+
                 <a href="auth/register.php" class="btn-register">Daftar</a>
+
             </div>
 
         </div>
-    </header>
+
+    </div>
 
 
-    <main class="job-detail-page">
+    <div class="job-detail-page">
 
         <?php if (!$job): ?>
 
             <!-- LOWONGAN TIDAK DITEMUKAN -->
-            <section class="job-detail-error">
+
+            <div class="job-detail-error">
 
                 <div class="job-error-icon">📋</div>
 
@@ -144,27 +179,30 @@ $apply_url = $is_student
                 </p>
 
                 <a href="lowongan.php" class="job-back-button">
-                    ← Kembali ke Daftar Lowongan
+                    &#8592; Kembali ke Daftar Lowongan
                 </a>
 
-            </section>
+            </div>
 
         <?php else: ?>
 
             <div class="job-detail-container">
 
                 <!-- KEMBALI KE PENCARIAN -->
+
                 <a href="lowongan.php" class="job-back-link">
-                    ← Kembali ke hasil pencarian
+                    &#8592; Kembali ke hasil pencarian
                 </a>
 
 
                 <div class="job-detail-layout">
 
                     <!-- KONTEN UTAMA -->
-                    <section class="job-detail-main">
+
+                    <div class="job-detail-main">
 
                         <!-- HEADER LOWONGAN -->
+
                         <div class="job-detail-header">
 
                             <div class="job-detail-company-logo">
@@ -177,7 +215,7 @@ $apply_url = $is_student
                                         ?>"
                                         alt="Logo <?php echo htmlspecialchars($job['company_name']); ?>"
                                         onerror="this.style.display='none';"
-                                    >
+                                    />
 
                                 <?php else: ?>
 
@@ -202,7 +240,9 @@ $apply_url = $is_student
 
                                 <p>
                                     <?php echo htmlspecialchars($job['company_name']); ?>
-                                    <span>•</span>
+
+                                    <span>&#8226;</span>
+
                                     <?php echo htmlspecialchars($job['location']); ?>
                                 </p>
 
@@ -216,6 +256,7 @@ $apply_url = $is_student
 
 
                         <!-- DESKRIPSI -->
+
                         <div class="job-detail-section">
 
                             <h2>Deskripsi Pekerjaan</h2>
@@ -232,6 +273,7 @@ $apply_url = $is_student
 
 
                         <!-- KUALIFIKASI -->
+
                         <div class="job-detail-section">
 
                             <h2>Kualifikasi</h2>
@@ -252,6 +294,7 @@ $apply_url = $is_student
 
 
                         <!-- INFORMASI LOWONGAN -->
+
                         <div class="job-detail-section">
 
                             <h2>Informasi Lowongan</h2>
@@ -259,21 +302,31 @@ $apply_url = $is_student
                             <div class="job-information-grid">
 
                                 <div class="job-information-item">
+
                                     <span>Tipe Pekerjaan</span>
+
                                     <strong>
                                         <?php echo htmlspecialchars($job['job_type']); ?>
                                     </strong>
+
                                 </div>
 
+
                                 <div class="job-information-item">
+
                                     <span>Lokasi</span>
+
                                     <strong>
                                         <?php echo htmlspecialchars($job['location']); ?>
                                     </strong>
+
                                 </div>
 
+
                                 <div class="job-information-item">
+
                                     <span>Durasi</span>
+
                                     <strong>
                                         <?php
                                         echo !empty($job['duration'])
@@ -281,10 +334,14 @@ $apply_url = $is_student
                                             : "Tidak disebutkan";
                                         ?>
                                     </strong>
+
                                 </div>
 
+
                                 <div class="job-information-item">
+
                                     <span>Kategori</span>
+
                                     <strong>
                                         <?php
                                         echo htmlspecialchars(
@@ -292,61 +349,88 @@ $apply_url = $is_student
                                         );
                                         ?>
                                     </strong>
+
                                 </div>
 
+
                                 <div class="job-information-item">
+
                                     <span>Dipublikasikan</span>
+
                                     <strong>
                                         <?php echo htmlspecialchars($published_date); ?>
                                     </strong>
+
                                 </div>
 
+
                                 <?php if ($deadline_date): ?>
+
                                     <div class="job-information-item">
+
                                         <span>Batas Akhir Lamaran</span>
+
                                         <strong>
                                             <?php echo htmlspecialchars($deadline_date); ?>
                                         </strong>
+
                                     </div>
+
                                 <?php endif; ?>
 
                             </div>
 
                         </div>
 
-                    </section>
+                    </div>
 
 
                     <!-- SIDEBAR RINGKASAN -->
-                    <aside class="job-detail-sidebar">
+
+                    <div class="job-detail-sidebar">
 
                         <div class="job-summary-card">
 
                             <h2>Ringkasan</h2>
 
+
                             <div class="job-summary-item">
+
                                 <span>Perusahaan</span>
+
                                 <strong>
                                     <?php echo htmlspecialchars($job['company_name']); ?>
                                 </strong>
+
                             </div>
 
+
                             <div class="job-summary-item">
+
                                 <span>Lokasi</span>
+
                                 <strong>
                                     <?php echo htmlspecialchars($job['location']); ?>
                                 </strong>
+
                             </div>
 
+
                             <div class="job-summary-item">
+
                                 <span>Jenis Pekerjaan</span>
+
                                 <strong>
                                     <?php echo htmlspecialchars($job['job_type']); ?>
                                 </strong>
+
                             </div>
 
+
                             <div class="job-summary-item">
+
                                 <span>Durasi</span>
+
                                 <strong>
                                     <?php
                                     echo !empty($job['duration'])
@@ -354,9 +438,12 @@ $apply_url = $is_student
                                         : "Tidak disebutkan";
                                     ?>
                                 </strong>
+
                             </div>
 
+
                             <div class="job-summary-divider"></div>
+
 
                             <a
                                 href="<?php echo htmlspecialchars($apply_url); ?>"
@@ -364,6 +451,7 @@ $apply_url = $is_student
                             >
                                 Lamar Sekarang
                             </a>
+
 
                             <p class="job-apply-note">
                                 Masuk ke akun mahasiswa untuk melanjutkan proses lamaran.
@@ -373,6 +461,7 @@ $apply_url = $is_student
 
 
                         <!-- INFORMASI PERUSAHAAN -->
+
                         <div class="job-company-card">
 
                             <h3>Tentang Perusahaan</h3>
@@ -381,32 +470,41 @@ $apply_url = $is_student
                                 <?php echo htmlspecialchars($job['company_name']); ?>
                             </strong>
 
+
                             <?php if (!empty($job['industry'])): ?>
+
                                 <p>
                                     <?php echo htmlspecialchars($job['industry']); ?>
                                 </p>
+
                             <?php endif; ?>
 
+
                             <?php if (!empty($job['company_address'])): ?>
+
                                 <p>
                                     📍
                                     <?php echo htmlspecialchars($job['company_address']); ?>
                                 </p>
+
                             <?php endif; ?>
 
+
                             <?php if (!empty($job['website'])): ?>
+
                                 <a
                                     href="<?php echo htmlspecialchars($job['website']); ?>"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    Kunjungi Website →
+                                    Kunjungi Website &#8594;
                                 </a>
+
                             <?php endif; ?>
 
                         </div>
 
-                    </aside>
+                    </div>
 
                 </div>
 
@@ -414,23 +512,32 @@ $apply_url = $is_student
 
         <?php endif; ?>
 
-    </main>
+    </div>
 
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+
+    <div class="site-footer">
 
         <div class="footer-container">
 
             <div class="footer-brand">
 
                 <div class="footer-logo">
-                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                    <img
+                        src="assets/images/logo-uajy.jpg"
+                        alt="Logo UAJY"
+                    />
 
                     <div>
+
                         <h3>CareerMap</h3>
+
                         <span>UNIVERSITAS ATMA JAYA YOGYAKARTA</span>
+
                     </div>
+
                 </div>
 
                 <p>
@@ -443,33 +550,46 @@ $apply_url = $is_student
 
 
             <div class="footer-links">
+
                 <h4>Navigasi</h4>
+
                 <a href="index.php">Beranda</a>
+
                 <a href="lowongan.php">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php">Tentang CareerMap</a>
+
             </div>
 
 
             <div class="footer-links">
+
                 <h4>Akun</h4>
+
                 <a href="auth/login.php">Masuk</a>
+
                 <a href="auth/register.php">Daftar Akun</a>
+
             </div>
 
         </div>
 
 
         <div class="footer-bottom">
+
             <p>
                 &copy; <?php echo date('Y'); ?> CareerMap UAJY.
                 Seluruh hak cipta dilindungi.
             </p>
 
             <span>Dari kampus menuju kesempatan profesional.</span>
+
         </div>
 
-    </footer>
+    </div>
 
 </body>
+
 </html>

@@ -24,59 +24,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Formulir Bantuan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/CSS/form%20bantuan.css?v=107">
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/form%20bantuan.css?v=107" />
 </head>
 
 <body>
 
-<div class="cm-layout">
+<div class="layout cm-layout">
 
-    <!-- SIDEBAR -->
-    <aside class="cm-sidebar">
-
-        <!-- LOGO ATMA JAYA DAN CAREERMAP -->
-        <div class="cm-brand">
-
-            <img
-                src="../assets/images/logo-uajy-transparan.png"
-                alt="Logo Atma Jaya"
-                class="cm-logo"
-            >
-
-            <span>CareerMap</span>
-
-        </div>
-
-        <div class="cm-role">MAHASISWA</div>
-
-        <!-- MENU SIDEBAR -->
-        <nav class="cm-menu">
-            <a href="../mahasiswa/dashboard.php">Dashboard</a>
-            <a href="../mahasiswa/cari_lowongan.php">Cari Lowongan</a>
-            <a href="../mahasiswa/lamaran_saya.php">Lamaran Saya</a>
-            <a href="../mahasiswa/lowongan_disimpan.php">Lowongan Disimpan</a>
-            <a href="../mahasiswa/profile.php">Profil Saya</a>
-        </nav>
-
-        <!-- MENU BAWAH -->
-        <div class="cm-sidebar-bottom">
-            <a href="index.php">Bantuan &amp; Pusat Dukungan</a>
-            <a href="../auth/logout.php">Keluar</a>
-        </div>
-
-    </aside>
-
+    <?php
+    $activePage = "bantuan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
     <!-- KONTEN UTAMA -->
-    <main class="cm-main">
+    <div class="main-content cm-main">
 
         <!-- BREADCRUMB -->
         <div class="cm-breadcrumb">
@@ -86,27 +57,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </div>
 
         <!-- HEADER -->
-        <header class="cm-page-header">
+        <div class="cm-page-header">
             <h1>Formulir Bantuan</h1>
 
             <p>
                 Kirimkan pertanyaan, kendala, atau permintaan bantuan.
                 Tim dukungan CareerMap akan menindaklanjuti secepatnya.
             </p>
-        </header>
+        </div>
 
         <!-- NOTIFIKASI -->
         <?php if ($pesan): ?>
             <div class="cm-alert">
-                <?= htmlspecialchars($pesan, ENT_QUOTES, "UTF-8") ?>
+                <?php echo htmlspecialchars($pesan, ENT_QUOTES, "UTF-8"); ?>
             </div>
         <?php endif; ?>
 
-
         <!-- KARTU FORMULIR -->
-        <section class="cm-form-card">
+        <div class="cm-form-card">
 
-            <form method="POST" enctype="multipart/form-data">
+            <form method="post" enctype="multipart/form-data">
 
                 <h2>Informasi Permintaan Bantuan</h2>
 
@@ -118,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </label>
 
                     <div class="cm-select-wrap">
-                        <select name="topik" id="topik" required>
+                        <select name="topik" id="topik" required="required">
                             <option value="">Pilih topik bantuan</option>
                             <option value="Akun dan Profil">Akun dan Profil</option>
                             <option value="Lowongan Pekerjaan">Lowongan Pekerjaan</option>
@@ -129,7 +99,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
 
                 </div>
-
 
                 <!-- JUDUL PERMOHONAN -->
                 <div class="cm-field">
@@ -143,11 +112,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         name="judul"
                         id="judul"
                         placeholder="Tuliskan ringkasan masalah atau kebutuhan bantuan..."
-                        required
-                    >
+                        required="required"
+                    />
 
                 </div>
-
 
                 <!-- DESKRIPSI -->
                 <div class="cm-field cm-description-field">
@@ -161,7 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         id="deskripsi"
                         maxlength="500"
                         placeholder="Jelaskan secara rinci kendala yang Anda alami..."
-                        required
+                        required="required"
                     ></textarea>
 
                     <div class="cm-counter">
@@ -169,7 +137,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
 
                 </div>
-
 
                 <!-- LAMPIRAN -->
                 <div class="cm-field cm-upload-field">
@@ -198,11 +165,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         name="lampiran"
                         id="lampiran"
                         accept=".jpg,.jpeg,.png,.pdf"
-                        hidden
-                    >
+                        hidden="hidden"
+                    />
 
                 </div>
-
 
                 <!-- KONTAK -->
                 <div class="cm-contact-section">
@@ -222,11 +188,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 name="email"
                                 id="email"
                                 placeholder="nama@contoh.com"
-                                required
-                            >
+                                required="required"
+                            />
 
                         </div>
-
 
                         <div class="cm-field">
 
@@ -239,14 +204,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 name="whatsapp"
                                 id="whatsapp"
                                 placeholder="08xxxxxxxxxx"
-                            >
+                            />
 
                         </div>
 
                     </div>
 
                 </div>
-
 
                 <!-- TOMBOL -->
                 <div class="cm-actions">
@@ -263,60 +227,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             </form>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 
-
-<!-- JAVASCRIPT -->
-<script>
-
-    // Penghitung karakter
-    const description = document.getElementById("deskripsi");
-    const counter = document.getElementById("cm-count");
-
-    description.addEventListener("input", function () {
-        counter.textContent = this.value.length;
-    });
-
-
-    // Validasi lampiran
-    const fileInput = document.getElementById("lampiran");
-    const fileLabel = document.getElementById("cm-file-label");
-
-    fileInput.addEventListener("change", function () {
-
-        if (!this.files.length) return;
-
-        const file = this.files[0];
-
-        const allowedTypes = [
-            "image/jpeg",
-            "image/png",
-            "application/pdf"
-        ];
-
-        const maxSize = 5 * 1024 * 1024;
-
-        if (!allowedTypes.includes(file.type) || file.size > maxSize) {
-
-            alert("File harus JPG, PNG, atau PDF dengan ukuran maksimal 5 MB.");
-
-            this.value = "";
-
-            fileLabel.textContent =
-                "Unggah file pendukung (screenshot, dokumen, dll.)";
-
-            return;
-        }
-
-        fileLabel.textContent = file.name;
-
-    });
-
-</script>
+<!-- JAVASCRIPT EKSTERNAL -->
+<script type="text/javascript" src="../assets/js/form-bantuan.js"></script>
 
 </body>
 </html>

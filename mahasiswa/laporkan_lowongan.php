@@ -1,19 +1,22 @@
+
 <?php
-// Simpan file ini dengan nama persis: laporkan_lowongan.php
-// Lokasi: <folder-project>/mahasiswa/laporkan_lowongan.php
 session_start();
 
-// Gunakan path filesystem absolut berdasarkan lokasi file ini.
-// File harus berada di: <folder-project>/mahasiswa/laporkan_lowongan.php
+// ==========================================
+// 1. KONFIGURASI DATABASE
+// ==========================================
+
 $configPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . "config" . DIRECTORY_SEPARATOR . "database.php";
+
 if (!is_file($configPath)) {
     http_response_code(500);
     exit("File konfigurasi database tidak ditemukan. Pastikan folder config berada satu tingkat di atas folder mahasiswa.");
 }
+
 require_once $configPath;
 
 // ==========================================
-// 1. CEK LOGIN MAHASISWA
+// 2. CEK LOGIN MAHASISWA
 // ==========================================
 
 if (
@@ -27,7 +30,7 @@ if (
 $userId = (int) $_SESSION["user_id"];
 
 // ==========================================
-// 2. FUNGSI PENGAMAN OUTPUT
+// 3. FUNGSI PENGAMAN OUTPUT
 // ==========================================
 
 function e($value)
@@ -40,9 +43,7 @@ function e($value)
 }
 
 // ==========================================
-// 3. AMBIL ID LOWONGAN
-// Menerima parameter id maupun job_id agar kompatibel
-// dengan tautan dari halaman detail/cari lowongan.
+// 4. AMBIL ID LOWONGAN
 // ==========================================
 
 $rawJobId = $_GET["id"] ?? $_GET["job_id"] ??
@@ -56,7 +57,7 @@ if ($jobId === false || $jobId === null || $jobId <= 0) {
 }
 
 // ==========================================
-// 4. AMBIL DATA LOWONGAN DARI DATABASE
+// 5. AMBIL DATA LOWONGAN
 // ==========================================
 
 try {
@@ -90,7 +91,7 @@ if (!$job) {
 }
 
 // ==========================================
-// 5. DAFTAR ALASAN LAPORAN
+// 6. DAFTAR ALASAN LAPORAN
 // ==========================================
 
 $reasons = [
@@ -104,7 +105,7 @@ $reasons = [
 ];
 
 // ==========================================
-// 6. TOKEN KEAMANAN
+// 7. TOKEN KEAMANAN
 // ==========================================
 
 if (empty($_SESSION["csrf_report"])) {
@@ -114,7 +115,7 @@ if (empty($_SESSION["csrf_report"])) {
 $csrfToken = $_SESSION["csrf_report"];
 
 // ==========================================
-// 7. VARIABEL FORM
+// 8. VARIABEL FORM
 // ==========================================
 
 $error = "";
@@ -124,7 +125,7 @@ $reason = "";
 $description = "";
 
 // ==========================================
-// 8. PROSES PENGIRIMAN FORM
+// 9. PROSES PENGIRIMAN FORM
 // ==========================================
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -159,7 +160,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     else {
 
         // ==================================
-        // 9. SIMPAN KE TABEL REPORTS
+        // 10. SIMPAN KE TABEL REPORTS
         // ==================================
 
         try {
@@ -188,16 +189,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 ":description" => $description
             ]);
 
-            // Pastikan ada ID laporan yang berhasil dibuat
             if ($insertStmt->rowCount() > 0) {
 
                 $success = true;
 
-                // Perbarui token keamanan
                 $_SESSION["csrf_report"] = bin2hex(random_bytes(32));
                 $csrfToken = $_SESSION["csrf_report"];
 
-                // Kosongkan formulir
                 $reason = "";
                 $description = "";
 
@@ -216,96 +214,45 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Laporkan Lowongan - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/laporkan-lowongan.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../assets/css/laporkan-lowongan.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet"
-    >
+        type="text/css"
+    />
 
 </head>
 
 <body>
 
-<div class="dashboard-layout">
+<div class="layout dashboard-layout">
 
     <!-- SIDEBAR -->
 
-    <aside class="sidebar">
-
-        <div class="sidebar-logo">
-
-            <img
-                src="../assets/images/logo-uajy.jpg"
-                alt="CareerMap"
-            >
-
-            <span>CareerMap</span>
-
-        </div>
-
-        <div class="sidebar-label">
-            MAHASISWA
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="dashboard.php" class="menu-item">
-                <span>▦</span>
-                Dashboard
-            </a>
-
-            <a href="cari_lowongan.php" class="menu-item">
-                <span>⌕</span>
-                Cari Lowongan
-            </a>
-
-            <a href="lamaran_saya.php" class="menu-item">
-                <span>▤</span>
-                Lamaran Saya
-            </a>
-
-            <a href="lowongan_disimpan.php" class="menu-item">
-                <span>♡</span>
-                Lowongan Disimpan
-            </a>
-
-            <a href="profile.php" class="menu-item">
-                <span>♙</span>
-                Profil Saya
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="index.php" class="menu-item">
-    Bantuan & Pusat Dukungan
-</a>
-
-            <a href="../auth/logout.php" class="menu-item logout">
-                <span>↪</span>
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
-
+    <?php
+    $activePage = "cari_lowongan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
     <!-- MAIN CONTENT -->
 
@@ -320,7 +267,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </p>
 
         </header>
-
 
         <section class="report-container">
 
@@ -337,7 +283,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 </div>
 
-
                 <!-- PESAN ERROR -->
 
                 <?php if ($error !== ""): ?>
@@ -347,7 +292,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
 
                 <?php endif; ?>
-
 
                 <!-- PESAN BERHASIL -->
 
@@ -374,11 +318,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <?php else: ?>
 
-
                     <!-- FORM LAPORAN -->
 
                     <form
-                        method="POST"
+                        method="post"
                         action="laporkan_lowongan.php?id=<?php echo (int)$jobId; ?>&amp;job_id=<?php echo (int)$jobId; ?>"
                     >
 
@@ -386,14 +329,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             type="hidden"
                             name="job_id"
                             value="<?php echo (int)$jobId; ?>"
-                        >
+                        />
 
                         <input
                             type="hidden"
                             name="csrf_token"
                             value="<?php echo e($csrfToken); ?>"
-                        >
-
+                        />
 
                         <!-- LOWONGAN -->
 
@@ -412,11 +354,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                         ($job["company_name"] ?? "Perusahaan")
                                     );
                                 ?>"
-                                readonly
-                            >
+                                readonly="readonly"
+                            />
 
                         </div>
-
 
                         <!-- ALASAN -->
 
@@ -429,7 +370,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             <select
                                 name="reason"
                                 id="reason"
-                                required
+                                required="required"
                             >
 
                                 <option value="">
@@ -440,7 +381,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                                     <option
                                         value="<?php echo e($item); ?>"
-                                        <?php echo ($reason === $item) ? "selected" : ""; ?>
+                                        <?php echo ($reason === $item) ? 'selected="selected"' : ""; ?>
                                     >
                                         <?php echo e($item); ?>
                                     </option>
@@ -450,7 +391,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             </select>
 
                         </div>
-
 
                         <!-- KETERANGAN -->
 
@@ -465,11 +405,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 id="description"
                                 rows="5"
                                 placeholder="Jelaskan masalah yang kamu temukan secara rinci..."
-                                required
+                                required="required"
                             ><?php echo e($description); ?></textarea>
 
                         </div>
-
 
                         <!-- PRIVASI -->
 
@@ -479,7 +418,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             Identitas pelapor tidak ditampilkan kepada perusahaan.
 
                         </div>
-
 
                         <!-- TOMBOL -->
 

@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -6,7 +7,7 @@ if (!isset($_SESSION["user_id"]) || ($_SESSION["role"] ?? "") !== "student") {
     exit;
 }
 
-require_once "../config/database.php";
+require_once __DIR__ . "/../config/database.php";
 
 function e($value) {
     return htmlspecialchars((string)($value ?? ""), ENT_QUOTES, "UTF-8");
@@ -254,85 +255,49 @@ $cvFileName = $currentCv
 $userName = $_SESSION["name"] ?? "Mahasiswa";
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Kirim Lamaran - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/form-lamaran.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/form-lamaran.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/mahasiswa-sidebar.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+        type="text/css"
+    />
 </head>
 
 <body>
 
-<div class="dashboard-layout">
+<div class="layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="sidebar-logo">
-            <img src="../assets/images/logo-uajy.jpg" alt="CareerMap">
-            <span>CareerMap</span>
-        </div>
-
-        <div class="sidebar-label">MAHASISWA</div>
-
-        <nav class="sidebar-menu">
-
-            <a href="dashboard.php" class="menu-item">
-                Dashboard
-            </a>
-
-            <a href="cari_lowongan.php" class="menu-item active">
-                Cari Lowongan
-            </a>
-
-            <a href="lamaran_saya.php" class="menu-item">
-                Lamaran Saya
-            </a>
-
-            <a href="lowongan_disimpan.php" class="menu-item">
-                Lowongan Disimpan
-            </a>
-
-            <a href="profile.php" class="menu-item">
-                Profil Saya
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="index.php" class="menu-item">
-    Bantuan & Pusat Dukungan
-</a>
-
-            <a href="../auth/logout.php" class="menu-item logout">
-                Keluar
-            </a>
-
-        </div>
-
-    </aside>
+    <!-- SIDEBAR MAHASISWA -->
+    <?php
+    $activePage = "cari_lowongan";
+    require_once __DIR__ . "/../includes/mahasiswa-sidebar.php";
+    ?>
 
     <!-- KONTEN UTAMA -->
-    <main class="main-content">
+    <div class="main-content">
 
-        <header class="page-header">
+        <div class="page-header">
             <h1>Kirim Lamaran</h1>
             <p>
                 Ajukan lamaran pekerjaan dengan dokumen dan informasi yang sesuai.
             </p>
-        </header>
+        </div>
 
-        <section class="form-container">
+        <div class="form-container">
 
             <div class="form-card">
 
@@ -351,7 +316,7 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
 
                 <form
                     action="form_lamaran.php?job_id=<?php echo (int)$jobId; ?>"
-                    method="POST"
+                    method="post"
                     enctype="multipart/form-data"
                 >
 
@@ -359,7 +324,7 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
                         type="hidden"
                         name="csrf_token"
                         value="<?php echo e($_SESSION["csrf_token"]); ?>"
-                    >
+                    />
 
                     <!-- POSISI -->
                     <div class="form-group">
@@ -372,8 +337,8 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
                             type="text"
                             id="position"
                             value="<?php echo e($job["title"] . " • " . $job["company_name"]); ?>"
-                            readonly
-                        >
+                            readonly="readonly"
+                        />
 
                     </div>
 
@@ -402,8 +367,8 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
                                 name="cv"
                                 id="cv"
                                 accept=".pdf,application/pdf"
-                                hidden
-                            >
+                                hidden="hidden"
+                            />
 
                         </div>
 
@@ -452,22 +417,13 @@ $userName = $_SESSION["name"] ?? "Mahasiswa";
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 
-<script>
-const cvInput = document.getElementById("cv");
-const cvFileName = document.getElementById("cvFileName");
-
-cvInput.addEventListener("change", function () {
-    if (this.files.length > 0) {
-        cvFileName.textContent = this.files[0].name;
-    }
-});
-</script>
+<script type="text/javascript" src="../assets/js/form-lamaran.js"></script>
 
 </body>
 </html>

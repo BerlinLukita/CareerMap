@@ -1,6 +1,6 @@
 
 <?php
-require_once "config/database.php";
+require_once __DIR__ . "/config/database.php";
 
 // Mengambil maksimal 3 lowongan terbaru yang sudah dipublikasikan
 // dan berasal dari perusahaan yang sudah terverifikasi.
@@ -36,53 +36,90 @@ try {
 } catch (PDOException $e) {
     error_log("Gagal mengambil lowongan terbaru: " . $e->getMessage());
 }
+
+// Ambil ID kategori agar setiap kartu bidang karier mengarah ke filter yang tepat.
+$categoryIds = [];
+
+try {
+    $categoryStmt = $pdo->query("SELECT id, category_name FROM job_categories");
+
+    foreach ($categoryStmt->fetchAll(PDO::FETCH_ASSOC) as $category) {
+        $categoryIds[strtolower(trim($category['category_name']))] = $category['id'];
+    }
+
+} catch (PDOException $e) {
+    error_log("Gagal mengambil kategori karier: " . $e->getMessage());
+}
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>CareerMap - Portal Karier Mahasiswa UAJY</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
+
 </head>
+
 <body>
 
     <!-- NAVBAR -->
-    <header class="navbar">
+
+    <div class="navbar">
+
         <div class="navbar-container">
 
             <a href="index.php" class="logo">
-                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                 <span class="logo-text">
+
                     <strong>CareerMap</strong>
+
                     <small>UNIVERSITAS ATMA JAYA YOGYAKARTA</small>
+
                 </span>
+
             </a>
 
-            <nav class="nav-menu">
+            <div class="nav-menu">
+
                 <a href="index.php" class="active">Beranda</a>
+
                 <a href="lowongan.php">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php">Tentang</a>
-            </nav>
+
+            </div>
 
             <div class="nav-auth">
+
                 <a href="auth/login.php" class="btn-login">Masuk</a>
+
                 <a href="auth/register.php" class="btn-register">Daftar</a>
+
             </div>
 
         </div>
-    </header>
+
+    </div>
 
 
-    <main>
+    <div class="main-content">
 
         <!-- HERO SECTION -->
-        <section class="hero">
+
+        <div class="hero">
 
             <div class="hero-container">
 
@@ -110,7 +147,7 @@ try {
                             type="text"
                             name="keyword"
                             placeholder="Cari posisi, keahlian, atau perusahaan..."
-                        >
+                        />
 
                     </div>
 
@@ -122,17 +159,19 @@ try {
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- KATEGORI BIDANG KARIER -->
-        <section class="categories-section">
+
+        <div class="categories-section">
 
             <div class="section-container">
 
                 <div class="section-heading">
 
                     <div>
+
                         <span class="section-label">
                             JELAJAHI PELUANG
                         </span>
@@ -143,10 +182,11 @@ try {
                             Pilih bidang yang sesuai dengan minat
                             dan kemampuanmu.
                         </p>
+
                     </div>
 
                     <a href="lowongan.php" class="see-all">
-                        Lihat Semua Lowongan →
+                        Lihat Semua Lowongan &#8594;
                     </a>
 
                 </div>
@@ -154,57 +194,88 @@ try {
 
                 <div class="categories-grid">
 
-                    <a href="lowongan.php" class="category-card">
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["software development"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">💻</div>
+
                         <h3>Software Development</h3>
+
                         <p>Pengembangan aplikasi dan teknologi.</p>
+
                     </a>
 
-                    <a href="lowongan.php" class="category-card">
+
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["ui/ux design"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">🎨</div>
+
                         <h3>UI/UX Design</h3>
+
                         <p>Desain pengalaman dan antarmuka.</p>
+
                     </a>
 
-                    <a href="lowongan.php" class="category-card">
+
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["data & analytics"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">📊</div>
-                        <h3>Data & Analytics</h3>
+
+                        <h3>Data &amp; Analytics</h3>
+
                         <p>Analisis data dan informasi.</p>
+
                     </a>
 
-                    <a href="lowongan.php" class="category-card">
+
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["marketing"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">📢</div>
+
                         <h3>Marketing</h3>
+
                         <p>Pemasaran dan strategi digital.</p>
+
                     </a>
 
-                    <a href="lowongan.php" class="category-card">
+
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["human resources"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">👥</div>
+
                         <h3>Human Resources</h3>
+
                         <p>Pengelolaan sumber daya manusia.</p>
+
                     </a>
 
-                    <a href="lowongan.php" class="category-card">
+
+                    <a href="lowongan.php?category=<?= urlencode((string) ($categoryIds["finance & accounting"] ?? "")) ?>" class="category-card">
+
                         <div class="category-icon">💰</div>
-                        <h3>Finance & Accounting</h3>
+
+                        <h3>Finance &amp; Accounting</h3>
+
                         <p>Keuangan dan akuntansi.</p>
+
                     </a>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
 
         <!-- LOWONGAN TERBARU -->
-        <section class="latest-jobs-section">
+
+        <div class="latest-jobs-section">
 
             <div class="section-container">
 
                 <div class="section-heading">
 
                     <div>
+
                         <span class="section-label">
                             PELUANG TERBARU
                         </span>
@@ -215,10 +286,11 @@ try {
                             Temukan kesempatan magang dan pekerjaan
                             terbaru dari perusahaan terpercaya.
                         </p>
+
                     </div>
 
                     <a href="lowongan.php" class="see-all">
-                        Lihat Semua Lowongan →
+                        Lihat Semua Lowongan &#8594;
                     </a>
 
                 </div>
@@ -230,7 +302,7 @@ try {
 
                         <?php foreach ($latestJobs as $job): ?>
 
-                            <article class="latest-job-card">
+                            <div class="latest-job-card">
 
                                 <div class="latest-job-top">
 
@@ -244,16 +316,18 @@ try {
                                                 ?>"
                                                 alt="Logo <?php echo htmlspecialchars($job['company_name']); ?>"
                                                 onerror="this.style.display='none';"
-                                            >
+                                            />
 
                                         <?php else: ?>
 
                                             <span>
+
                                                 <?php
                                                 echo strtoupper(
                                                     substr($job['company_name'], 0, 1)
                                                 );
                                                 ?>
+
                                             </span>
 
                                         <?php endif; ?>
@@ -261,7 +335,9 @@ try {
                                     </div>
 
                                     <span class="latest-job-type">
+
                                         <?php echo htmlspecialchars($job['job_type']); ?>
+
                                     </span>
 
                                 </div>
@@ -270,19 +346,25 @@ try {
                                 <div class="latest-job-content">
 
                                     <span class="latest-job-category">
+
                                         <?php
                                         echo htmlspecialchars(
                                             $job['category_name'] ?? 'Umum'
                                         );
                                         ?>
+
                                     </span>
 
                                     <h3>
+
                                         <?php echo htmlspecialchars($job['title']); ?>
+
                                     </h3>
 
                                     <p class="latest-job-company">
+
                                         <?php echo htmlspecialchars($job['company_name']); ?>
+
                                     </p>
 
                                     <div class="latest-job-info">
@@ -293,10 +375,12 @@ try {
                                         </span>
 
                                         <?php if (!empty($job['duration'])): ?>
+
                                             <span>
                                                 🕒
                                                 <?php echo htmlspecialchars($job['duration']); ?>
                                             </span>
+
                                         <?php endif; ?>
 
                                     </div>
@@ -309,12 +393,14 @@ try {
                                     <a href="detail-lowongan.php?id=<?php
                                         echo (int) $job['id'];
                                     ?>">
-                                        Lihat Detail Lowongan →
+
+                                        Lihat Detail Lowongan &#8594;
+
                                     </a>
 
                                 </div>
 
-                            </article>
+                            </div>
 
                         <?php endforeach; ?>
 
@@ -343,25 +429,31 @@ try {
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+
+    <div class="site-footer">
 
         <div class="footer-container">
 
             <div class="footer-brand">
 
                 <div class="footer-logo">
-                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+                    <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
                     <div>
+
                         <h3>CareerMap</h3>
+
                         <span>UNIVERSITAS ATMA JAYA YOGYAKARTA</span>
+
                     </div>
+
                 </div>
 
                 <p>
@@ -378,8 +470,11 @@ try {
                 <h4>Navigasi</h4>
 
                 <a href="index.php">Beranda</a>
+
                 <a href="lowongan.php">Cari Lowongan</a>
+
                 <a href="perusahaan.php">Perusahaan</a>
+
                 <a href="tentang.php">Tentang CareerMap</a>
 
             </div>
@@ -390,6 +485,7 @@ try {
                 <h4>Akun</h4>
 
                 <a href="auth/login.php">Masuk</a>
+
                 <a href="auth/register.php">Daftar Akun</a>
 
             </div>
@@ -408,8 +504,9 @@ try {
 
         </div>
 
-    </footer>
+    </div>
 
 
 </body>
+
 </html>

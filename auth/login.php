@@ -12,7 +12,7 @@ $identity = "";
 // PROSES LOGIN
 // =====================================
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $identity = trim($_POST["identity"] ?? "");
     $password = $_POST["password"] ?? "";
@@ -121,29 +121,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Login - CareerMap</title>
 
     <!-- CSS LOGIN -->
-    <link rel="stylesheet" href="../assets/css/login.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/login.css"
+    />
 
     <!-- GOOGLE FONT -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap"
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin="anonymous"
+    />
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&amp;display=swap"
         rel="stylesheet"
-    >
+        type="text/css"
+    />
 
 </head>
 
@@ -165,19 +176,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     src="../assets/images/logo-uajy.jpg"
                     alt="Logo Universitas Atma Jaya Yogyakarta"
                     class="brand-logo"
-                >
+                />
 
                 <span>CareerMap</span>
 
             </div>
-
 
             <!-- SLOGAN CAREERMAP -->
 
             <div class="left-content">
 
                 <h1>
-                    Langkah kecil hari ini,<br>
+                    Langkah kecil hari ini,<br />
                     <span>karier besar esok hari.</span>
                 </h1>
 
@@ -190,24 +200,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         </div>
 
-
         <!-- =================================
              PANEL KANAN
         ================================== -->
 
         <div class="login-right">
 
-           <div class="login-card">
+            <div class="login-card">
 
-    <a href="../index.php" class="nav-back">
-        ← Kembali ke Beranda
-    </a>
+                <a href="../index.php" class="nav-back">
+                    &#8592; Kembali ke Beranda
+                </a>
 
-    <div class="login-header">
-        <h2>Selamat datang kembali!</h2>
-        <p>Masuk untuk melanjutkan perjalanan kariermu.</p>
-    </div>
+                <div class="login-header">
 
+                    <h2>Selamat datang kembali!</h2>
+
+                    <p>
+                        Masuk untuk melanjutkan perjalanan kariermu.
+                    </p>
+
+                </div>
 
                 <!-- PESAN STATUS AKUN -->
 
@@ -219,7 +232,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         echo htmlspecialchars(
                             $message,
                             ENT_QUOTES,
-                            'UTF-8'
+                            "UTF-8"
                         );
                         ?>
 
@@ -227,49 +240,49 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                 <?php endif; ?>
 
-
                 <!-- =================================
                      FORM LOGIN
                 ================================== -->
 
-                <form method="POST" action="" novalidate>
+                <form
+                    method="post"
+                    action=""
+                    novalidate="novalidate"
+                >
 
                     <!-- INPUT EMAIL / USERNAME -->
 
                     <div class="form-group">
 
-                        <label for="identity">Email atau Username</label>
+                        <label for="identity">
+                            Email atau Username
+                        </label>
 
                         <input
                             type="text"
                             id="identity"
                             name="identity"
                             placeholder="Masukkan email atau username"
-
                             value="<?php
                                 echo htmlspecialchars(
                                     $identity,
                                     ENT_QUOTES,
-                                    'UTF-8'
+                                    "UTF-8"
                                 );
                             ?>"
-
                             autocomplete="username"
-
                             class="<?php
                                 echo isset($errors["identity"])
                                     ? "is-invalid"
                                     : "";
                             ?>"
-
                             aria-invalid="<?php
                                 echo isset($errors["identity"])
                                     ? "true"
                                     : "false";
                             ?>"
-
-                            required
-                        >
+                            required="required"
+                        />
 
                         <!-- ERROR EMAIL / USERNAME -->
 
@@ -284,7 +297,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     echo htmlspecialchars(
                                         $errors["identity"],
                                         ENT_QUOTES,
-                                        'UTF-8'
+                                        "UTF-8"
                                     );
                                     ?>
                                 </span>
@@ -295,34 +308,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     </div>
 
-
                     <!-- INPUT PASSWORD -->
 
                     <div class="form-group">
 
-                        <label for="password">Kata Sandi</label>
+                        <label for="password">
+                            Kata Sandi
+                        </label>
 
                         <input
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="••••••••••"
+                            placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
                             autocomplete="current-password"
-
                             class="<?php
                                 echo isset($errors["password"])
                                     ? "is-invalid"
                                     : "";
                             ?>"
-
                             aria-invalid="<?php
                                 echo isset($errors["password"])
                                     ? "true"
                                     : "false";
                             ?>"
-
-                            required
-                        >
+                            required="required"
+                        />
 
                         <!-- ERROR PASSWORD -->
 
@@ -337,7 +348,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     echo htmlspecialchars(
                                         $errors["password"],
                                         ENT_QUOTES,
-                                        'UTF-8'
+                                        "UTF-8"
                                     );
                                     ?>
                                 </span>
@@ -348,28 +359,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     </div>
 
-
                     <!-- LUPA PASSWORD -->
 
                     <div class="forgot-password">
 
                         <a href="lupasandi.php">
-    Lupa kata sandi?
-</a>
+                            Lupa kata sandi?
+                        </a>
 
                     </div>
-
 
                     <!-- TOMBOL MASUK -->
 
                     <button type="submit" class="login-button">
-
                         Masuk
-
                     </button>
 
                 </form>
-
 
                 <!-- DAFTAR AKUN -->
 

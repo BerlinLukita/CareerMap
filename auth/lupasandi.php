@@ -68,18 +68,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Lupa Kata Sandi - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/css/resetsandi.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="../assets/css/resetsandi.css"
+    />
 
 </head>
 
@@ -94,14 +100,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <img
                 src="../assets/images/logo-uajy.jpg"
                 alt="Logo UAJY"
-            >
+            />
 
             <span>CareerMap</span>
 
         </a>
 
     </header>
-
 
     <!-- KONTEN -->
 
@@ -116,18 +121,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <div class="icon-badge">
 
                 <svg
+                    xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none"
+                    stroke="currentColor"
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                 >
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    <rect
+                        x="2"
+                        y="4"
+                        width="20"
+                        height="16"
+                        rx="2"
+                    ></rect>
+
+                    <path
+                        d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                    ></path>
                 </svg>
 
             </div>
-
 
             <h1 class="auth-title">Lupa Kata Sandi?</h1>
 
@@ -135,7 +150,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 Masukkan email akun CareerMap Anda untuk melanjutkan
                 proses penggantian kata sandi.
             </p>
-
 
             <!-- PESAN ERROR -->
 
@@ -155,10 +169,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <?php endif; ?>
 
-
             <!-- FORM EMAIL -->
 
-            <form method="POST" action="" class="auth-form">
+            <form
+                method="post"
+                action=""
+                class="auth-form"
+            >
 
                 <div class="form-group">
 
@@ -180,27 +197,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             );
                         ?>"
                         autocomplete="email"
-                        required
-                    >
+                        required="required"
+                    />
 
                 </div>
 
-
                 <button type="submit" class="btn-primary">
-
                     Lanjutkan
-
                 </button>
 
             </form>
-
 
             <!-- KEMBALI LOGIN -->
 
             <div class="back-link-wrapper">
 
                 <a href="login.php" class="back-link">
-                    ← Kembali ke halaman Masuk
+                    &#8592; Kembali ke halaman Masuk
                 </a>
 
             </div>

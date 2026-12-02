@@ -194,16 +194,17 @@ function e($value) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Manajemen Kategori - CareerMap</title>
 
-    <link rel="stylesheet" href="../assets/admin.css">
+    <link rel="stylesheet" href="../assets/admin.css" />
 </head>
 
 <body>
@@ -215,7 +216,7 @@ function e($value) {
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <div class="main-content">
 
         <div class="page-header">
 
@@ -246,7 +247,7 @@ function e($value) {
 
 
         <!-- FORM TAMBAH KATEGORI -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
                 <h2>Tambah Kategori</h2>
@@ -266,9 +267,9 @@ function e($value) {
                         name="category_name"
                         maxlength="100"
                         placeholder="Contoh: Teknologi Informasi"
-                        required
+                        required="required"
                         style="width:100%; padding:10px; margin-top:8px;"
-                    >
+                     />
 
                 </div>
 
@@ -298,11 +299,11 @@ function e($value) {
 
             </form>
 
-        </section>
+        </div>
 
 
         <!-- DAFTAR KATEGORI -->
-        <section class="content-card">
+        <div class="content-card">
 
             <div class="card-heading">
 
@@ -387,7 +388,7 @@ function e($value) {
 
                                     <button
                                         type="button"
-                                        class="table-link"
+                                        class="category-action-btn category-action-edit"
                                         onclick="editCategory(
                                             <?= (int) $category['id'] ?>,
                                             <?= htmlspecialchars(json_encode($category['category_name']), ENT_QUOTES, 'UTF-8') ?>,
@@ -412,8 +413,7 @@ function e($value) {
                                         <button
                                             type="submit"
                                             name="hapus"
-                                            class="table-link"
-                                            style="color:#dc2626;"
+                                            class="category-action-btn category-action-delete"
                                         >
                                             Hapus
                                         </button>
@@ -442,9 +442,9 @@ function e($value) {
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
+    </div>
 
 </div>
 
@@ -479,7 +479,7 @@ function e($value) {
                 type="hidden"
                 name="id"
                 id="edit_id"
-            >
+             />
 
             <div style="margin-bottom:15px;">
 
@@ -492,9 +492,9 @@ function e($value) {
                     name="category_name"
                     id="edit_name"
                     maxlength="100"
-                    required
+                    required="required"
                     style="width:100%; padding:10px; margin-top:8px;"
-                >
+                 />
 
             </div>
 
@@ -536,23 +536,7 @@ function e($value) {
 </div>
 
 
-<script>
-
-function editCategory(id, name, description) {
-
-    document.getElementById('edit_id').value = id;
-    document.getElementById('edit_name').value = name;
-    document.getElementById('edit_description').value = description;
-
-    document.getElementById('editModal').style.display = 'flex';
-}
-
-function closeModal() {
-
-    document.getElementById('editModal').style.display = 'none';
-}
-
-</script>
+<script type="text/javascript" src="../assets/js/kategori.js"></script>
 
 </body>
 </html>

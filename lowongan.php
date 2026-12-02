@@ -1,6 +1,6 @@
 
 <?php
-require_once "config/database.php";
+require_once __DIR__ . "/config/database.php";
 
 // Mengambil keyword pencarian
 $keyword = isset($_GET['keyword'])
@@ -75,52 +75,79 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Cari Lowongan - CareerMap UAJY</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="assets/css/style.css"
+    />
+
 </head>
 
 <body>
 
 <!-- NAVBAR -->
-<header class="navbar">
+
+<div class="navbar">
+
     <div class="navbar-container">
 
         <a href="index.php" class="logo">
-            <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY">
+
+            <img src="assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
             <span class="logo-text">
+
                 <strong>CareerMap</strong>
+
                 <small>UNIVERSITAS ATMA JAYA YOGYAKARTA</small>
+
             </span>
+
         </a>
 
-        <nav class="nav-menu">
+        <div class="nav-menu">
+
             <a href="index.php">Beranda</a>
+
             <a href="lowongan.php" class="active">Cari Lowongan</a>
+
             <a href="perusahaan.php">Perusahaan</a>
+
             <a href="tentang.php">Tentang</a>
-        </nav>
+
+        </div>
 
         <div class="nav-auth">
+
             <a href="auth/login.php" class="btn-login">Masuk</a>
+
             <a href="auth/register.php" class="btn-register">Daftar</a>
+
         </div>
 
     </div>
-</header>
+
+</div>
 
 
 <!-- HALAMAN LOWONGAN -->
-<main class="jobs-page">
 
-    <section class="jobs-header">
+<div class="jobs-page">
+
+    <div class="jobs-header">
 
         <div class="section-container">
 
@@ -135,11 +162,12 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         </div>
 
-    </section>
+    </div>
 
 
     <!-- PENCARIAN DAN FILTER -->
-    <section class="jobs-content">
+
+    <div class="jobs-content">
 
         <div class="section-container">
 
@@ -149,31 +177,54 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     type="text"
                     name="keyword"
                     placeholder="Cari posisi, perusahaan, atau lokasi..."
-                    value="<?= htmlspecialchars($keyword) ?>"
-                >
+                    value="<?= htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8') ?>"
+                />
 
                 <select name="category">
+
                     <option value="">Semua Kategori</option>
 
                     <?php foreach ($categories as $category): ?>
+
                         <option
-                            value="<?= $category['id'] ?>"
-                            <?= $category_id == $category['id'] ? 'selected' : '' ?>
+                            value="<?= htmlspecialchars((string) $category['id'], ENT_QUOTES, 'UTF-8') ?>"
+                            <?= $category_id == $category['id'] ? 'selected="selected"' : '' ?>
                         >
-                            <?= htmlspecialchars($category['category_name']) ?>
+
+                            <?= htmlspecialchars($category['category_name'], ENT_QUOTES, 'UTF-8') ?>
+
                         </option>
+
                     <?php endforeach; ?>
 
                 </select>
 
+
                 <select name="type">
+
                     <option value="">Semua Jenis</option>
-                    <option value="Magang" <?= $job_type == 'Magang' ? 'selected' : '' ?>>
+
+                    <option
+                        value="Magang"
+                        <?= $job_type == 'Magang' ? 'selected="selected"' : '' ?>
+                    >
                         Magang
                     </option>
-                    <option value="Full-time" <?= $job_type == 'Full-time' ? 'selected' : '' ?>>
+
+                    <option
+                        value="Full-time"
+                        <?= $job_type == 'Full-time' ? 'selected="selected"' : '' ?>
+                    >
                         Full-time
                     </option>
+
+                    <option
+                        value="Part-time"
+                        <?= $job_type == 'Part-time' ? 'selected="selected"' : '' ?>
+                    >
+                        Part-time
+                    </option>
+
                 </select>
 
                 <button type="submit">Cari Lowongan</button>
@@ -182,13 +233,17 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
             <!-- HASIL LOWONGAN -->
+
             <div class="jobs-result-heading">
 
                 <div>
+
                     <h2>Daftar Lowongan</h2>
+
                     <p>
                         Ditemukan <?= count($jobs) ?> lowongan pekerjaan.
                     </p>
+
                 </div>
 
             </div>
@@ -200,23 +255,27 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <?php foreach ($jobs as $job): ?>
 
-                        <article class="job-card">
+                        <div class="job-card">
 
                             <div class="job-card-top">
 
                                 <div class="job-company-logo">
 
-                                    <?php if (!empty($job['logo'])): ?>
+                                    <?php if (!empty($job['logo_path'])): ?>
 
                                         <img
-                                            src="<?= htmlspecialchars($job['logo_path']) ?>"
+                                            src="<?= htmlspecialchars($job['logo_path'], ENT_QUOTES, 'UTF-8') ?>"
                                             alt="Logo perusahaan"
-                                        >
+                                        />
 
                                     <?php else: ?>
 
                                         <span>
-                                            <?= strtoupper(substr($job['company_name'], 0, 1)) ?>
+                                            <?= htmlspecialchars(
+                                                strtoupper(substr($job['company_name'], 0, 1)),
+                                                ENT_QUOTES,
+                                                'UTF-8'
+                                            ) ?>
                                         </span>
 
                                     <?php endif; ?>
@@ -224,40 +283,44 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
 
                                 <span class="job-type">
-                                    <?= htmlspecialchars($job['job_type']) ?>
+                                    <?= htmlspecialchars($job['job_type'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
 
                             </div>
 
 
                             <h3>
-                                <?= htmlspecialchars($job['title']) ?>
+                                <?= htmlspecialchars($job['title'], ENT_QUOTES, 'UTF-8') ?>
                             </h3>
 
                             <p class="job-company">
-                                <?= htmlspecialchars($job['company_name']) ?>
+                                <?= htmlspecialchars($job['company_name'], ENT_QUOTES, 'UTF-8') ?>
                             </p>
+
 
                             <div class="job-information">
 
                                 <span>
-                                    📍 <?= htmlspecialchars($job['location']) ?>
+                                    &#128205;
+                                    <?= htmlspecialchars($job['location'], ENT_QUOTES, 'UTF-8') ?>
                                 </span>
 
                                 <span>
-                                    🏷️ <?= htmlspecialchars($job['category_name'] ?? 'Lainnya') ?>
+                                    &#127991;
+                                    <?= htmlspecialchars($job['category_name'] ?? 'Lainnya', ENT_QUOTES, 'UTF-8') ?>
                                 </span>
 
                             </div>
 
+
                             <a
-                                href="detail-lowongan.php?id=<?= $job['id'] ?>"
+                                href="detail-lowongan.php?id=<?= urlencode((string) $job['id']) ?>"
                                 class="job-detail-button"
                             >
                                 Lihat Detail
                             </a>
 
-                        </article>
+                        </div>
 
                     <?php endforeach; ?>
 
@@ -265,7 +328,7 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <div class="jobs-empty">
 
-                        <div>🔎</div>
+                        <div>&#128269;</div>
 
                         <h3>Belum Ada Lowongan</h3>
 
@@ -282,9 +345,10 @@ $jobs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         </div>
 
-    </section>
+    </div>
 
-</main>
+</div>
 
 </body>
+
 </html>
