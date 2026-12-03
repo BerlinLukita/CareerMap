@@ -6,7 +6,6 @@ $halaman_aktif = basename($_SERVER['PHP_SELF']);
 <aside class="sidebar">
 
     <!-- LOGO DAN IDENTITAS -->
-
     <div class="sidebar-logo">
         <img src="../assets/images/logo-uajy.jpg" alt="Logo UAJY" />
 
@@ -16,14 +15,10 @@ $halaman_aktif = basename($_SERVER['PHP_SELF']);
         </div>
     </div>
 
-
     <!-- LABEL MENU -->
-
     <div class="sidebar-label">ADMIN</div>
 
-
     <!-- MENU NAVIGASI -->
-
     <nav class="sidebar-menu">
 
         <a href="dashboard.php"
@@ -56,16 +51,19 @@ $halaman_aktif = basename($_SERVER['PHP_SELF']);
             <span>▦</span> Kategori
         </a>
 
+        <a href="bantuan.php"
+           class="<?= $halaman_aktif == 'bantuan.php' ? 'active' : '' ?>">
+            <span>?</span> Bantuan & Pusat Dukungan
+        </a>
+
     </nav>
 
-
     <!-- BAGIAN BAWAH SIDEBAR -->
-
-   <div class="sidebar-bottom">
-    <a href="../auth/logout.php" class="company-logout-link">
-        <span class="company-menu-icon">⇥</span>
-        <span>Keluar</span>
-    </a>
-</div>
+    <div class="sidebar-bottom">
+        <a href="../auth/logout.php" class="company-logout-link">
+            <span class="company-menu-icon">⇥</span>
+            <span>Keluar</span>
+        </a>
+    </div>
 
 </aside>
