@@ -1,10 +1,3 @@
-/* =========================================================
-   CAREERMAP - HALAMAN CARI LOWONGAN
-   File ini hanya mengatur konten halaman Cari Lowongan.
-   Sidebar dan layout utama diatur oleh mahasiswa-sidebar.css.
-========================================================= */
-
-/* ---------- Dasar halaman ---------- */
 :root {
     --cl-blue: #184e8e;
     --cl-blue-hover: #14477f;
