@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once '../config/database.php';
@@ -92,6 +91,67 @@ function getPublicFileSrc(string $relPath): string
     }
 
     return '../' . ltrim($trim, '/');
+}
+
+
+// ========================================
+// MENGUBAH ALAMAT MENJADI KOORDINAT
+// ========================================
+
+function getCoordinatesFromAddress(string $address): ?array
+{
+    $address = trim($address);
+
+    if ($address === '') {
+        return null;
+    }
+
+    // Tambahkan wilayah agar pencarian lebih terarah ke Yogyakarta.
+    $searchAddress = $address . ', Yogyakarta, Indonesia';
+
+    $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query([
+        'q' => $searchAddress,
+        'format' => 'jsonv2',
+        'limit' => 1,
+        'countrycodes' => 'id'
+    ]);
+
+    if (!function_exists('curl_init')) {
+        error_log('CareerMap geocoding: ekstensi cURL belum aktif.');
+        return null;
+    }
+
+    $ch = curl_init();
+
+    curl_setopt_array($ch, [
+        CURLOPT_URL => $url,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_USERAGENT => 'CareerMap/1.0 (student project)',
+        CURLOPT_HTTPHEADER => ['Accept: application/json']
+    ]);
+
+    $response = curl_exec($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+
+    if ($response === false || $httpCode !== 200) {
+        error_log('CareerMap geocoding gagal: ' . $curlError . ' HTTP ' . $httpCode);
+        return null;
+    }
+
+    $results = json_decode($response, true);
+
+    if (!is_array($results) || empty($results[0]['lat']) || empty($results[0]['lon'])) {
+        return null;
+    }
+
+    return [
+        'latitude' => (float) $results[0]['lat'],
+        'longitude' => (float) $results[0]['lon']
+    ];
 }
 
 
@@ -587,7 +647,7 @@ if (
 
                 // Ambil logo lama
                 $logoStmt = $pdo->prepare("
-                    SELECT logo_path
+                    SELECT logo_path, address, latitude, longitude
                     FROM company_profiles
                     WHERE user_id = :uid
                     LIMIT 1
@@ -598,6 +658,33 @@ if (
                 ]);
 
                 $existingRow = $logoStmt->fetch(PDO::FETCH_ASSOC);
+
+                // Pertahankan koordinat lama jika alamat tidak berubah.
+                $latitude = $existingRow['latitude'] ?? null;
+                $longitude = $existingRow['longitude'] ?? null;
+
+                $oldAddress = trim((string) ($existingRow['address'] ?? ''));
+                $addressChanged = ($address !== $oldAddress);
+
+                // Cari koordinat baru jika alamat berubah atau koordinat belum ada.
+                if (
+                    $address !== '' &&
+                    ($addressChanged || $latitude === null || $longitude === null)
+                ) {
+                    $coordinates = getCoordinatesFromAddress($address);
+
+                    if ($coordinates !== null) {
+                        $latitude = $coordinates['latitude'];
+                        $longitude = $coordinates['longitude'];
+                    } elseif ($addressChanged) {
+                        // Hindari memakai koordinat alamat lama untuk alamat baru.
+                        $latitude = null;
+                        $longitude = null;
+                    }
+                } elseif ($address === '') {
+                    $latitude = null;
+                    $longitude = null;
+                }
 
                 $finalLogo = !empty($logoRes['path'])
                     ? $logoRes['path']
@@ -616,7 +703,9 @@ if (
                             phone = :phone,
                             website = :website,
                             description = :description,
-                            logo_path = :logo_path
+                            logo_path = :logo_path,
+                            latitude = :latitude,
+                            longitude = :longitude
                         WHERE user_id = :uid
                     ");
 
@@ -646,6 +735,10 @@ if (
 
                         ':logo_path' => $finalLogo,
 
+                        ':latitude' => $latitude,
+
+                        ':longitude' => $longitude,
+
                         ':uid' => $user_id
 
                     ]);
@@ -662,7 +755,9 @@ if (
                             phone,
                             website,
                             description,
-                            logo_path
+                            logo_path,
+                            latitude,
+                            longitude
                         )
                         VALUES
                         (
@@ -673,7 +768,9 @@ if (
                             :phone,
                             :website,
                             :description,
-                            :logo_path
+                            :logo_path,
+                            :latitude,
+                            :longitude
                         )
                     ");
 
@@ -703,7 +800,11 @@ if (
                             ? $description
                             : null,
 
-                        ':logo_path' => $finalLogo
+                        ':logo_path' => $finalLogo,
+
+                        ':latitude' => $latitude,
+
+                        ':longitude' => $longitude
 
                     ]);
                 }

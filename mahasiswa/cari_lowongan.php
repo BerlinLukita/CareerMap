@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -206,8 +205,8 @@ $sql = "
         j.title AS position,
         cp.company_name AS company,
         j.location,
-        j.latitude,
-        j.longitude,
+        COALESCE(cp.latitude, j.latitude) AS latitude,
+        COALESCE(cp.longitude, j.longitude) AS longitude,
         j.job_type AS type,
         jc.category_name AS category,
         cp.logo_path
