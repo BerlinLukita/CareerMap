@@ -88,3 +88,152 @@ function validatePasswords() {
 
 passwordInput.addEventListener("input", validatePasswords);
 confirmPasswordInput.addEventListener("input", validatePasswords);
+
+
+// ========================================
+// VALIDASI USERNAME DAN EMAIL REAL-TIME
+// ========================================
+
+const registerForm = document.getElementById("registerForm");
+const emailRegister = document.getElementById("emailInput");
+const roleRegister = document.getElementById("roleInput");
+
+const registrationStatus = {
+    email: true,
+    username: true
+};
+
+function getUsernameInput() {
+    return roleRegister.value === "company"
+        ? document.getElementById("companyUsernameInput")
+        : document.getElementById("studentUsernameInput");
+}
+
+function showAvailability(input, message, available) {
+    let messageElement = input.parentElement.querySelector(
+        ".availability-message"
+    );
+
+    if (!messageElement) {
+        messageElement = document.createElement("small");
+        messageElement.className = "availability-message";
+        input.parentElement.appendChild(messageElement);
+    }
+
+    messageElement.textContent = message;
+    messageElement.style.color = available ? "green" : "red";
+}
+
+async function checkAvailability(input, type) {
+    const value = input.value.trim();
+
+    if (value === "") {
+        registrationStatus[type] = false;
+        showAvailability(input, "Data wajib diisi.", false);
+        return false;
+    }
+
+    if (type === "email" && !input.validity.valid) {
+        registrationStatus[type] = false;
+        showAvailability(input, "Format email tidak valid.", false);
+        return false;
+    }
+
+    if (
+        type === "username" &&
+        !/^[a-zA-Z0-9._-]{3,30}$/.test(value)
+    ) {
+        registrationStatus[type] = false;
+        showAvailability(input, "Username harus 3-30 karakter.", false);
+        return false;
+    }
+
+    showAvailability(input, "Memeriksa...", true);
+
+    try {
+        const response = await fetch(
+            "check-registration.php?type=" +
+            encodeURIComponent(type) +
+            "&value=" +
+            encodeURIComponent(value)
+        );
+
+        if (!response.ok) {
+            throw new Error("Gagal menghubungi server.");
+        }
+
+        const result = await response.json();
+
+        if (input.value.trim() !== value) {
+            return false;
+        }
+
+        registrationStatus[type] = result.available;
+
+        showAvailability(
+            input,
+            result.message,
+            result.available
+        );
+
+        return result.available;
+
+    } catch (error) {
+        registrationStatus[type] = false;
+        showAvailability(
+            input,
+            "Gagal memeriksa data. Coba lagi.",
+            false
+        );
+
+        return false;
+    }
+}
+
+let emailTimer;
+let usernameTimer;
+
+emailRegister.addEventListener("input", function () {
+    clearTimeout(emailTimer);
+
+    emailTimer = setTimeout(function () {
+        checkAvailability(emailRegister, "email");
+    }, 400);
+});
+
+document.querySelectorAll(
+    "#studentUsernameInput, #companyUsernameInput"
+).forEach(function (input) {
+    input.addEventListener("input", function () {
+        clearTimeout(usernameTimer);
+
+        usernameTimer = setTimeout(function () {
+            if (input === getUsernameInput()) {
+                checkAvailability(input, "username");
+            }
+        }, 400);
+    });
+});
+
+registerForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const usernameInput = getUsernameInput();
+
+    const emailValid = await checkAvailability(
+        emailRegister,
+        "email"
+    );
+
+    const usernameValid = await checkAvailability(
+        usernameInput,
+        "username"
+    );
+
+    if (!emailValid || !usernameValid) {
+        alert("Email atau username tidak tersedia. Silakan periksa kembali.");
+        return;
+    }
+
+    registerForm.submit();
+});
